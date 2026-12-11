@@ -1,0 +1,108 @@
+{
+ "text": "Later, ask it to plan your Saturday. It remembers the hiking, and that Priya is visiting, and plans around both.",
+ "voice": "aura-2-thalia-en",
+ "model": "deepgram/aura-2",
+ "provider": "deepgram",
+ "timestamps": [
+  {
+   "text": "Later,",
+   "startSec": 0.16,
+   "endSec": 1.04
+  },
+  {
+   "text": "ask",
+   "startSec": 1.12,
+   "endSec": 1.36
+  },
+  {
+   "text": "it",
+   "startSec": 1.36,
+   "endSec": 1.5999999
+  },
+  {
+   "text": "to",
+   "startSec": 1.5999999,
+   "endSec": 1.68
+  },
+  {
+   "text": "plan",
+   "startSec": 1.68,
+   "endSec": 2.0
+  },
+  {
+   "text": "your",
+   "startSec": 2.0,
+   "endSec": 2.24
+  },
+  {
+   "text": "Saturday.",
+   "startSec": 2.24,
+   "endSec": 3.04
+  },
+  {
+   "text": "It",
+   "startSec": 3.28,
+   "endSec": 3.52
+  },
+  {
+   "text": "remembers",
+   "startSec": 3.52,
+   "endSec": 4.0
+  },
+  {
+   "text": "the",
+   "startSec": 4.0,
+   "endSec": 4.16
+  },
+  {
+   "text": "hiking",
+   "startSec": 4.16,
+   "endSec": 4.56
+  },
+  {
+   "text": "and",
+   "startSec": 4.56,
+   "endSec": 4.88
+  },
+  {
+   "text": "that",
+   "startSec": 4.88,
+   "endSec": 5.04
+  },
+  {
+   "text": "Priya",
+   "startSec": 5.04,
+   "endSec": 5.44
+  },
+  {
+   "text": "is",
+   "startSec": 5.44,
+   "endSec": 5.68
+  },
+  {
+   "text": "visiting,",
+   "startSec": 5.68,
+   "endSec": 6.3999996
+  },
+  {
+   "text": "and",
+   "startSec": 6.3999996,
+   "endSec": 6.64
+  },
+  {
+   "text": "plans",
+   "startSec": 6.64,
+   "endSec": 6.96
+  },
+  {
+   "text": "around",
+   "startSec": 6.96,
+   "endSec": 7.2799997
+  },
+  {
+   "text": "both.",
+   "startSec": 7.2799997,
+   "endSec": 7.68
+  }
+ ]
+}

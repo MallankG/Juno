@@ -1,0 +1,1029 @@
+{
+  "slug": "juno-overview",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "brand": {
+    "colors": {
+      "primary": "#8B5CF6",
+      "bg": "#1A1328",
+      "text": "#FFFFFF"
+    },
+    "logo": "assets/logo.png",
+    "font": "Inter"
+  },
+  "style": "explainer",
+  "presenter": {
+    "mode": "none",
+    "description": "",
+    "characterImage": null,
+    "engine": "fal-ai/kling-video/ai-avatar/v2/standard"
+  },
+  "music": {
+    "enabled": false,
+    "bed": null,
+    "duckDb": -14
+  },
+  "captions": {
+    "enabled": true,
+    "style": "clean"
+  },
+  "cover": null,
+  "sfx": null,
+  "sfxTrack": [],
+  "transitions": [
+    {
+      "after": "hook",
+      "type": "fade",
+      "ms": 400
+    },
+    {
+      "after": "recall",
+      "type": "fade",
+      "ms": 400
+    },
+    {
+      "after": "day",
+      "type": "fade",
+      "ms": 400
+    },
+    {
+      "after": "customize",
+      "type": "fade",
+      "ms": 400
+    }
+  ],
+  "timeline": [
+    {
+      "id": "hook",
+      "kind": "card",
+      "title": "Juno",
+      "subtitle": "A personal AI that learns you",
+      "logo": "assets/logo.png",
+      "narration": "Your day is scattered across mail, your calendar, and your own head. Meet Juno, an assistant that pulls it together, and learns you as it goes.",
+      "audio": "audio/hook.mp3",
+      "words": "audio/hook.words.json",
+      "durationSec": 9.26,
+      "wordTimings": [
+        {
+          "text": "Your",
+          "startSec": 0,
+          "endSec": 0.32
+        },
+        {
+          "text": "day",
+          "startSec": 0.32,
+          "endSec": 0.56
+        },
+        {
+          "text": "is",
+          "startSec": 0.56,
+          "endSec": 0.71999997
+        },
+        {
+          "text": "scattered",
+          "startSec": 0.71999997,
+          "endSec": 1.12
+        },
+        {
+          "text": "across",
+          "startSec": 1.12,
+          "endSec": 1.4399999
+        },
+        {
+          "text": "mail,",
+          "startSec": 1.4399999,
+          "endSec": 2.1599998
+        },
+        {
+          "text": "your",
+          "startSec": 2.1599998,
+          "endSec": 2.3999999
+        },
+        {
+          "text": "calendar",
+          "startSec": 2.3999999,
+          "endSec": 2.8
+        },
+        {
+          "text": "and",
+          "startSec": 2.8,
+          "endSec": 3.04
+        },
+        {
+          "text": "your",
+          "startSec": 3.04,
+          "endSec": 3.28
+        },
+        {
+          "text": "own",
+          "startSec": 3.28,
+          "endSec": 3.52
+        },
+        {
+          "text": "head.",
+          "startSec": 3.52,
+          "endSec": 4.16
+        },
+        {
+          "text": "Meet",
+          "startSec": 4.3199997,
+          "endSec": 4.7999997
+        },
+        {
+          "text": "Juno,",
+          "startSec": 4.7999997,
+          "endSec": 5.44
+        },
+        {
+          "text": "an",
+          "startSec": 5.44,
+          "endSec": 5.68
+        },
+        {
+          "text": "assistant",
+          "startSec": 5.68,
+          "endSec": 6
+        },
+        {
+          "text": "that",
+          "startSec": 6,
+          "endSec": 6.3199997
+        },
+        {
+          "text": "pulls",
+          "startSec": 6.3199997,
+          "endSec": 6.56
+        },
+        {
+          "text": "it",
+          "startSec": 6.56,
+          "endSec": 6.72
+        },
+        {
+          "text": "together",
+          "startSec": 6.72,
+          "endSec": 7.04
+        },
+        {
+          "text": "and",
+          "startSec": 7.04,
+          "endSec": 7.3599997
+        },
+        {
+          "text": "learns",
+          "startSec": 7.3599997,
+          "endSec": 7.68
+        },
+        {
+          "text": "you",
+          "startSec": 7.68,
+          "endSec": 7.9199996
+        },
+        {
+          "text": "as",
+          "startSec": 7.9199996,
+          "endSec": 8.08
+        },
+        {
+          "text": "it",
+          "startSec": 8.08,
+          "endSec": 8.24
+        },
+        {
+          "text": "goes.",
+          "startSec": 8.24,
+          "endSec": 8.559999
+        }
+      ]
+    },
+    {
+      "id": "signup",
+      "kind": "demo",
+      "target": "web",
+      "narration": "Sign up in seconds. Juno runs in your browser or installs on your phone, with a little character whose face follows its mood.",
+      "audio": "audio/signup.mp3",
+      "words": "audio/signup.words.json",
+      "durationSec": 8.87,
+      "actions": "actions/signup.json",
+      "video": "clips/signup.mp4",
+      "events": [
+        {
+          "type": "click",
+          "atMs": 337,
+          "x": 640,
+          "y": 183,
+          "label": "Say hi to Juno",
+          "selector": "role=button[name=\"Say hi to Juno\"]"
+        },
+        {
+          "type": "click",
+          "atMs": 1264,
+          "x": 728,
+          "y": 397,
+          "label": "Create account tab",
+          "selector": "role=tab[name=\"Create account\"]"
+        },
+        {
+          "type": "focus",
+          "atMs": 2201,
+          "selector": "role=textbox[name=\"Username\"]",
+          "label": "username"
+        },
+        {
+          "type": "type",
+          "atMs": 2819,
+          "text": "mallank",
+          "label": "username"
+        },
+        {
+          "type": "focus",
+          "atMs": 3251,
+          "selector": "role=textbox[name=\"Password\"]",
+          "label": "password"
+        },
+        {
+          "type": "type",
+          "atMs": 4518,
+          "text": "hiking-saturday",
+          "label": "password"
+        },
+        {
+          "type": "click",
+          "atMs": 4941,
+          "x": 640,
+          "y": 580,
+          "label": "Create account",
+          "selector": "form button[type=submit]"
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "wordTimings": [
+        {
+          "text": "Sign",
+          "startSec": 0,
+          "endSec": 0.39999998
+        },
+        {
+          "text": "up",
+          "startSec": 0.39999998,
+          "endSec": 0.56
+        },
+        {
+          "text": "in",
+          "startSec": 0.56,
+          "endSec": 0.79999995
+        },
+        {
+          "text": "seconds.",
+          "startSec": 0.79999995,
+          "endSec": 1.52
+        },
+        {
+          "text": "Juno",
+          "startSec": 1.8399999,
+          "endSec": 2.32
+        },
+        {
+          "text": "runs",
+          "startSec": 2.32,
+          "endSec": 2.56
+        },
+        {
+          "text": "in",
+          "startSec": 2.56,
+          "endSec": 2.72
+        },
+        {
+          "text": "your",
+          "startSec": 2.72,
+          "endSec": 2.8
+        },
+        {
+          "text": "browser",
+          "startSec": 2.8,
+          "endSec": 3.1999998
+        },
+        {
+          "text": "or",
+          "startSec": 3.1999998,
+          "endSec": 3.52
+        },
+        {
+          "text": "installs",
+          "startSec": 3.52,
+          "endSec": 4
+        },
+        {
+          "text": "on",
+          "startSec": 4,
+          "endSec": 4.16
+        },
+        {
+          "text": "your",
+          "startSec": 4.16,
+          "endSec": 4.4
+        },
+        {
+          "text": "phone,",
+          "startSec": 4.4,
+          "endSec": 4.96
+        },
+        {
+          "text": "with",
+          "startSec": 5.04,
+          "endSec": 5.2
+        },
+        {
+          "text": "a",
+          "startSec": 5.2,
+          "endSec": 5.3599997
+        },
+        {
+          "text": "little",
+          "startSec": 5.3599997,
+          "endSec": 5.52
+        },
+        {
+          "text": "character",
+          "startSec": 5.52,
+          "endSec": 5.92
+        },
+        {
+          "text": "whose",
+          "startSec": 5.92,
+          "endSec": 6.24
+        },
+        {
+          "text": "face",
+          "startSec": 6.24,
+          "endSec": 6.56
+        },
+        {
+          "text": "follows",
+          "startSec": 6.56,
+          "endSec": 6.96
+        },
+        {
+          "text": "its",
+          "startSec": 6.96,
+          "endSec": 7.2
+        },
+        {
+          "text": "mood.",
+          "startSec": 7.2,
+          "endSec": 7.44
+        }
+      ]
+    },
+    {
+      "id": "remember",
+      "kind": "demo",
+      "target": "web",
+      "narration": "Tell it something about your life. Juno saves it to long-term memory, so you never have to repeat yourself.",
+      "audio": "audio/remember.mp3",
+      "words": "audio/remember.words.json",
+      "durationSec": 9,
+      "actions": "actions/remember.json",
+      "video": "clips/remember.mp4",
+      "events": [
+        {
+          "type": "click",
+          "atMs": 316,
+          "x": 48,
+          "y": 667,
+          "label": "Keyboard",
+          "selector": "role=button[name=\"Type a message\"]"
+        },
+        {
+          "type": "focus",
+          "atMs": 797,
+          "selector": "role=textbox[name=\"Message\"]",
+          "label": "message"
+        },
+        {
+          "type": "type",
+          "atMs": 3275,
+          "text": "Remember that I love hiking, and my sister Priya visits on Saturday.",
+          "label": "message"
+        },
+        {
+          "type": "click",
+          "atMs": 3603,
+          "x": 1229,
+          "y": 683,
+          "label": "Send",
+          "selector": "role=button[name=\"Send\"]"
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "wordTimings": [
+        {
+          "text": "Tell",
+          "startSec": 0,
+          "endSec": 0.32
+        },
+        {
+          "text": "it",
+          "startSec": 0.32,
+          "endSec": 0.48
+        },
+        {
+          "text": "something",
+          "startSec": 0.48,
+          "endSec": 0.71999997
+        },
+        {
+          "text": "about",
+          "startSec": 0.71999997,
+          "endSec": 0.96
+        },
+        {
+          "text": "your",
+          "startSec": 0.96,
+          "endSec": 1.1999999
+        },
+        {
+          "text": "life.",
+          "startSec": 1.1999999,
+          "endSec": 1.76
+        },
+        {
+          "text": "Juno",
+          "startSec": 1.92,
+          "endSec": 2.3999999
+        },
+        {
+          "text": "saves",
+          "startSec": 2.3999999,
+          "endSec": 2.6399999
+        },
+        {
+          "text": "it",
+          "startSec": 2.6399999,
+          "endSec": 2.8
+        },
+        {
+          "text": "to",
+          "startSec": 2.8,
+          "endSec": 3.04
+        },
+        {
+          "text": "long",
+          "startSec": 3.04,
+          "endSec": 3.28
+        },
+        {
+          "text": "term",
+          "startSec": 3.28,
+          "endSec": 3.52
+        },
+        {
+          "text": "memory,",
+          "startSec": 3.52,
+          "endSec": 4.16
+        },
+        {
+          "text": "so",
+          "startSec": 4.16,
+          "endSec": 4.4
+        },
+        {
+          "text": "you",
+          "startSec": 4.4,
+          "endSec": 4.56
+        },
+        {
+          "text": "never",
+          "startSec": 4.56,
+          "endSec": 4.88
+        },
+        {
+          "text": "have",
+          "startSec": 4.88,
+          "endSec": 5.04
+        },
+        {
+          "text": "to",
+          "startSec": 5.04,
+          "endSec": 5.2
+        },
+        {
+          "text": "repeat",
+          "startSec": 5.2,
+          "endSec": 5.52
+        },
+        {
+          "text": "yourself.",
+          "startSec": 5.52,
+          "endSec": 5.8399997
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "demo",
+      "target": "web",
+      "narration": "Later, ask it to plan your Saturday. It remembers the hiking, and that Priya is visiting, and plans around both.",
+      "audio": "audio/recall.mp3",
+      "words": "audio/recall.words.json",
+      "durationSec": 9.4,
+      "actions": "actions/recall.json",
+      "video": "clips/recall.mp4",
+      "events": [
+        {
+          "type": "click",
+          "atMs": 409,
+          "x": 48,
+          "y": 667,
+          "label": "Keyboard",
+          "selector": "role=button[name=\"Type a message\"]"
+        },
+        {
+          "type": "focus",
+          "atMs": 1601,
+          "selector": "role=textbox[name=\"Message\"]",
+          "label": "message"
+        },
+        {
+          "type": "type",
+          "atMs": 2880,
+          "text": "Plan a nice Saturday for me.",
+          "label": "message"
+        },
+        {
+          "type": "click",
+          "atMs": 3359,
+          "x": 1229,
+          "y": 683,
+          "label": "Send",
+          "selector": "role=button[name=\"Send\"]"
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "wordTimings": [
+        {
+          "text": "Later,",
+          "startSec": 0.16,
+          "endSec": 1.04
+        },
+        {
+          "text": "ask",
+          "startSec": 1.12,
+          "endSec": 1.36
+        },
+        {
+          "text": "it",
+          "startSec": 1.36,
+          "endSec": 1.5999999
+        },
+        {
+          "text": "to",
+          "startSec": 1.5999999,
+          "endSec": 1.68
+        },
+        {
+          "text": "plan",
+          "startSec": 1.68,
+          "endSec": 2
+        },
+        {
+          "text": "your",
+          "startSec": 2,
+          "endSec": 2.24
+        },
+        {
+          "text": "Saturday.",
+          "startSec": 2.24,
+          "endSec": 3.04
+        },
+        {
+          "text": "It",
+          "startSec": 3.28,
+          "endSec": 3.52
+        },
+        {
+          "text": "remembers",
+          "startSec": 3.52,
+          "endSec": 4
+        },
+        {
+          "text": "the",
+          "startSec": 4,
+          "endSec": 4.16
+        },
+        {
+          "text": "hiking",
+          "startSec": 4.16,
+          "endSec": 4.56
+        },
+        {
+          "text": "and",
+          "startSec": 4.56,
+          "endSec": 4.88
+        },
+        {
+          "text": "that",
+          "startSec": 4.88,
+          "endSec": 5.04
+        },
+        {
+          "text": "Priya",
+          "startSec": 5.04,
+          "endSec": 5.44
+        },
+        {
+          "text": "is",
+          "startSec": 5.44,
+          "endSec": 5.68
+        },
+        {
+          "text": "visiting,",
+          "startSec": 5.68,
+          "endSec": 6.3999996
+        },
+        {
+          "text": "and",
+          "startSec": 6.3999996,
+          "endSec": 6.64
+        },
+        {
+          "text": "plans",
+          "startSec": 6.64,
+          "endSec": 6.96
+        },
+        {
+          "text": "around",
+          "startSec": 6.96,
+          "endSec": 7.2799997
+        },
+        {
+          "text": "both.",
+          "startSec": 7.2799997,
+          "endSec": 7.68
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "kind": "card",
+      "title": "Runs your day",
+      "subtitle": "Morning brief · Calendar proposals you approve · Gmail drafts, never sent",
+      "narration": "Connect Google, and every morning Juno writes your brief, proposes calendar events you approve first, and drafts replies it never sends.",
+      "audio": "audio/day.mp3",
+      "words": "audio/day.words.json",
+      "durationSec": 8.33,
+      "wordTimings": [
+        {
+          "text": "Connect",
+          "startSec": 0.32,
+          "endSec": 0.71999997
+        },
+        {
+          "text": "Google",
+          "startSec": 0.71999997,
+          "endSec": 1.12
+        },
+        {
+          "text": "and",
+          "startSec": 1.12,
+          "endSec": 1.36
+        },
+        {
+          "text": "every",
+          "startSec": 1.36,
+          "endSec": 1.5999999
+        },
+        {
+          "text": "morning",
+          "startSec": 1.5999999,
+          "endSec": 1.8399999
+        },
+        {
+          "text": "Juno",
+          "startSec": 1.8399999,
+          "endSec": 2.32
+        },
+        {
+          "text": "writes",
+          "startSec": 2.32,
+          "endSec": 2.56
+        },
+        {
+          "text": "your",
+          "startSec": 2.56,
+          "endSec": 2.72
+        },
+        {
+          "text": "brief,",
+          "startSec": 2.72,
+          "endSec": 3.36
+        },
+        {
+          "text": "proposes",
+          "startSec": 3.36,
+          "endSec": 3.84
+        },
+        {
+          "text": "calendar",
+          "startSec": 3.84,
+          "endSec": 4.24
+        },
+        {
+          "text": "events",
+          "startSec": 4.24,
+          "endSec": 4.56
+        },
+        {
+          "text": "you",
+          "startSec": 4.56,
+          "endSec": 4.72
+        },
+        {
+          "text": "approve",
+          "startSec": 4.72,
+          "endSec": 5.04
+        },
+        {
+          "text": "first,",
+          "startSec": 5.04,
+          "endSec": 5.7599998
+        },
+        {
+          "text": "and",
+          "startSec": 5.7599998,
+          "endSec": 5.92
+        },
+        {
+          "text": "drafts",
+          "startSec": 5.92,
+          "endSec": 6.3999996
+        },
+        {
+          "text": "replies",
+          "startSec": 6.3999996,
+          "endSec": 6.72
+        },
+        {
+          "text": "it",
+          "startSec": 6.72,
+          "endSec": 6.96
+        },
+        {
+          "text": "never",
+          "startSec": 6.96,
+          "endSec": 7.2
+        },
+        {
+          "text": "sends",
+          "startSec": 7.2,
+          "endSec": 7.7599998
+        }
+      ]
+    },
+    {
+      "id": "customize",
+      "kind": "demo",
+      "target": "web",
+      "narration": "Make it yours. Rename it, change its colour, or use your own photo.",
+      "audio": "audio/customize.mp3",
+      "words": "audio/customize.words.json",
+      "durationSec": 6.8,
+      "actions": "actions/customize.json",
+      "video": "clips/customize.mp4",
+      "events": [
+        {
+          "type": "click",
+          "atMs": 292,
+          "x": 640,
+          "y": 339,
+          "label": "Rename",
+          "selector": "role=button[name=\"Rename Juno\"]"
+        },
+        {
+          "type": "click",
+          "atMs": 782,
+          "x": 640,
+          "y": 274,
+          "label": "name field",
+          "selector": "role=textbox[name=\"Assistant name\"]"
+        },
+        {
+          "type": "key",
+          "atMs": 1126,
+          "key": "End",
+          "label": "End"
+        },
+        {
+          "type": "key",
+          "atMs": 1400,
+          "key": "Backspace",
+          "label": "Backspace"
+        },
+        {
+          "type": "key",
+          "atMs": 1672,
+          "key": "Backspace",
+          "label": "Backspace"
+        },
+        {
+          "type": "key",
+          "atMs": 1945,
+          "key": "Backspace",
+          "label": "Backspace"
+        },
+        {
+          "type": "key",
+          "atMs": 2216,
+          "key": "Backspace",
+          "label": "Backspace"
+        },
+        {
+          "type": "focus",
+          "atMs": 2698,
+          "selector": "role=textbox[name=\"Assistant name\"]",
+          "label": "new name"
+        },
+        {
+          "type": "type",
+          "atMs": 3161,
+          "text": "Nova",
+          "label": "new name"
+        },
+        {
+          "type": "click",
+          "atMs": 3469,
+          "x": 574,
+          "y": 578,
+          "label": "Midnight colour",
+          "selector": "role=button[name=\"Midnight\"]"
+        },
+        {
+          "type": "highlight",
+          "atMs": 4712,
+          "x": 441,
+          "y": 436,
+          "width": 123,
+          "height": 123,
+          "label": "Your photo"
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "wordTimings": [
+        {
+          "text": "Make",
+          "startSec": 0.16,
+          "endSec": 0.48
+        },
+        {
+          "text": "it",
+          "startSec": 0.48,
+          "endSec": 0.64
+        },
+        {
+          "text": "yours.",
+          "startSec": 0.64,
+          "endSec": 1.3599999
+        },
+        {
+          "text": "Rename",
+          "startSec": 1.52,
+          "endSec": 2.08
+        },
+        {
+          "text": "it,",
+          "startSec": 2.08,
+          "endSec": 2.56
+        },
+        {
+          "text": "change",
+          "startSec": 2.56,
+          "endSec": 2.8
+        },
+        {
+          "text": "its",
+          "startSec": 2.8,
+          "endSec": 3.04
+        },
+        {
+          "text": "color,",
+          "startSec": 3.04,
+          "endSec": 3.7599998
+        },
+        {
+          "text": "or",
+          "startSec": 3.84,
+          "endSec": 4
+        },
+        {
+          "text": "use",
+          "startSec": 4,
+          "endSec": 4.24
+        },
+        {
+          "text": "your",
+          "startSec": 4.24,
+          "endSec": 4.48
+        },
+        {
+          "text": "own",
+          "startSec": 4.48,
+          "endSec": 4.72
+        },
+        {
+          "text": "photo.",
+          "startSec": 4.72,
+          "endSec": 5.12
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "card",
+      "title": "Try Juno",
+      "subtitle": "Built with eve · open source on GitHub",
+      "cta": "juno-mallank.vercel.app",
+      "logo": "assets/logo.png",
+      "narration": "Juno is built with eve, and it's open source. Try it today.",
+      "audio": "audio/outro.mp3",
+      "words": "audio/outro.words.json",
+      "durationSec": 4.82,
+      "wordTimings": [
+        {
+          "text": "Juno",
+          "startSec": 0,
+          "endSec": 0.48
+        },
+        {
+          "text": "is",
+          "startSec": 0.48,
+          "endSec": 0.71999997
+        },
+        {
+          "text": "built",
+          "startSec": 0.71999997,
+          "endSec": 0.88
+        },
+        {
+          "text": "with",
+          "startSec": 0.88,
+          "endSec": 1.04
+        },
+        {
+          "text": "eve,",
+          "startSec": 1.04,
+          "endSec": 1.76
+        },
+        {
+          "text": "and",
+          "startSec": 1.76,
+          "endSec": 2
+        },
+        {
+          "text": "it's",
+          "startSec": 2,
+          "endSec": 2.24
+        },
+        {
+          "text": "open",
+          "startSec": 2.24,
+          "endSec": 2.48
+        },
+        {
+          "text": "source.",
+          "startSec": 2.48,
+          "endSec": 3.1999998
+        },
+        {
+          "text": "Try",
+          "startSec": 3.36,
+          "endSec": 3.6
+        },
+        {
+          "text": "it",
+          "startSec": 3.6,
+          "endSec": 3.76
+        },
+        {
+          "text": "today.",
+          "startSec": 3.76,
+          "endSec": 4.08
+        }
+      ]
+    }
+  ]
+}

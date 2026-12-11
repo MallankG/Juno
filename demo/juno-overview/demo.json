@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "slug": "juno-overview",
+  "product": {
+    "name": "Juno",
+    "tagline": "A personal AI that learns you",
+    "audience": "busy people who live in mail and calendar",
+    "valueProps": [
+      "remembers you",
+      "runs your day",
+      "yours to customise"
+    ]
+  },
+  "brand": {
+    "colors": {
+      "primary": "#8B5CF6",
+      "bg": "#1A1328",
+      "text": "#FFFFFF"
+    },
+    "logo": "assets/logo.png",
+    "font": "Inter"
+  },
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "voice": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/tts/eleven-v3",
+    "voice": "Rachel",
+    "note": "Narration was generated outside gen/tts.mjs with Deepgram aura-2-thalia-en (no fal key). Do not run gen/tts.mjs --all or it will be replaced."
+  },
+  "presenter": {
+    "mode": "none",
+    "description": "",
+    "characterImage": null,
+    "engine": "fal-ai/kling-video/ai-avatar/v2/standard"
+  },
+  "music": {
+    "enabled": false,
+    "bed": null,
+    "duckDb": -14
+  },
+  "captions": {
+    "enabled": true,
+    "style": "clean"
+  },
+  "pacing": {
+    "breathSec": 0.45
+  },
+  "cover": null,
+  "timeline": [
+    {
+      "id": "hook",
+      "kind": "card",
+      "title": "Juno",
+      "subtitle": "A personal AI that learns you",
+      "logo": "assets/logo.png",
+      "narration": "Your day is scattered across mail, your calendar, and your own head. Meet Juno, an assistant that pulls it together, and learns you as it goes.",
+      "audio": "audio/hook.mp3",
+      "words": "audio/hook.words.json",
+      "durationSec": 9.26
+    },
+    {
+      "id": "signup",
+      "kind": "demo",
+      "target": "web",
+      "narration": "Sign up in seconds. Juno runs in your browser or installs on your phone, with a little character whose face follows its mood.",
+      "audio": "audio/signup.mp3",
+      "words": "audio/signup.words.json",
+      "durationSec": 8.87,
+      "actions": "actions/signup.json",
+      "video": "clips/signup.mp4",
+      "events": "clips/signup.events.json",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "remember",
+      "kind": "demo",
+      "target": "web",
+      "narration": "Tell it something about your life. Juno saves it to long-term memory, so you never have to repeat yourself.",
+      "audio": "audio/remember.mp3",
+      "words": "audio/remember.words.json",
+      "durationSec": 9.0,
+      "actions": "actions/remember.json",
+      "video": "clips/remember.mp4",
+      "events": "clips/remember.events.json",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "recall",
+      "kind": "demo",
+      "target": "web",
+      "narration": "Later, ask it to plan your Saturday. It remembers the hiking, and that Priya is visiting, and plans around both.",
+      "audio": "audio/recall.mp3",
+      "words": "audio/recall.words.json",
+      "durationSec": 9.4,
+      "actions": "actions/recall.json",
+      "video": "clips/recall.mp4",
+      "events": "clips/recall.events.json",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "day",
+      "kind": "card",
+      "title": "Runs your day",
+      "subtitle": "Morning brief \u00b7 Calendar proposals you approve \u00b7 Gmail drafts, never sent",
+      "narration": "Connect Google, and every morning Juno writes your brief, proposes calendar events you approve first, and drafts replies it never sends.",
+      "audio": "audio/day.mp3",
+      "words": "audio/day.words.json",
+      "durationSec": 8.33
+    },
+    {
+      "id": "customize",
+      "kind": "demo",
+      "target": "web",
+      "narration": "Make it yours. Rename it, change its colour, or use your own photo.",
+      "audio": "audio/customize.mp3",
+      "words": "audio/customize.words.json",
+      "durationSec": 6.8,
+      "actions": "actions/customize.json",
+      "video": "clips/customize.mp4",
+      "events": "clips/customize.events.json",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "outro",
+      "kind": "card",
+      "title": "Try Juno",
+      "subtitle": "Built with eve \u00b7 open source on GitHub",
+      "cta": "juno-mallank.vercel.app",
+      "logo": "assets/logo.png",
+      "narration": "Juno is built with eve, and it's open source. Try it today.",
+      "audio": "audio/outro.mp3",
+      "words": "audio/outro.words.json",
+      "durationSec": 4.82
+    }
+  ],
+  "transitions": [
+    {
+      "after": "hook",
+      "type": "fade",
+      "ms": 400
+    },
+    {
+      "after": "recall",
+      "type": "fade",
+      "ms": 400
+    },
+    {
+      "after": "day",
+      "type": "fade",
+      "ms": 400
+    },
+    {
+      "after": "customize",
+      "type": "fade",
+      "ms": 400
+    }
+  ],
+  "style": "explainer",
+  "zoomToClick": true
+}

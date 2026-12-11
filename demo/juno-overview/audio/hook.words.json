@@ -1,0 +1,138 @@
+{
+ "text": "Your day is scattered across mail, your calendar, and your own head. Meet Juno, an assistant that pulls it together, and learns you as it goes.",
+ "voice": "aura-2-thalia-en",
+ "model": "deepgram/aura-2",
+ "provider": "deepgram",
+ "timestamps": [
+  {
+   "text": "Your",
+   "startSec": 0.0,
+   "endSec": 0.32
+  },
+  {
+   "text": "day",
+   "startSec": 0.32,
+   "endSec": 0.56
+  },
+  {
+   "text": "is",
+   "startSec": 0.56,
+   "endSec": 0.71999997
+  },
+  {
+   "text": "scattered",
+   "startSec": 0.71999997,
+   "endSec": 1.12
+  },
+  {
+   "text": "across",
+   "startSec": 1.12,
+   "endSec": 1.4399999
+  },
+  {
+   "text": "mail,",
+   "startSec": 1.4399999,
+   "endSec": 2.1599998
+  },
+  {
+   "text": "your",
+   "startSec": 2.1599998,
+   "endSec": 2.3999999
+  },
+  {
+   "text": "calendar",
+   "startSec": 2.3999999,
+   "endSec": 2.8
+  },
+  {
+   "text": "and",
+   "startSec": 2.8,
+   "endSec": 3.04
+  },
+  {
+   "text": "your",
+   "startSec": 3.04,
+   "endSec": 3.28
+  },
+  {
+   "text": "own",
+   "startSec": 3.28,
+   "endSec": 3.52
+  },
+  {
+   "text": "head.",
+   "startSec": 3.52,
+   "endSec": 4.16
+  },
+  {
+   "text": "Meet",
+   "startSec": 4.3199997,
+   "endSec": 4.7999997
+  },
+  {
+   "text": "Juno,",
+   "startSec": 4.7999997,
+   "endSec": 5.44
+  },
+  {
+   "text": "an",
+   "startSec": 5.44,
+   "endSec": 5.68
+  },
+  {
+   "text": "assistant",
+   "startSec": 5.68,
+   "endSec": 6.0
+  },
+  {
+   "text": "that",
+   "startSec": 6.0,
+   "endSec": 6.3199997
+  },
+  {
+   "text": "pulls",
+   "startSec": 6.3199997,
+   "endSec": 6.56
+  },
+  {
+   "text": "it",
+   "startSec": 6.56,
+   "endSec": 6.72
+  },
+  {
+   "text": "together",
+   "startSec": 6.72,
+   "endSec": 7.04
+  },
+  {
+   "text": "and",
+   "startSec": 7.04,
+   "endSec": 7.3599997
+  },
+  {
+   "text": "learns",
+   "startSec": 7.3599997,
+   "endSec": 7.68
+  },
+  {
+   "text": "you",
+   "startSec": 7.68,
+   "endSec": 7.9199996
+  },
+  {
+   "text": "as",
+   "startSec": 7.9199996,
+   "endSec": 8.08
+  },
+  {
+   "text": "it",
+   "startSec": 8.08,
+   "endSec": 8.24
+  },
+  {
+   "text": "goes.",
+   "startSec": 8.24,
+   "endSec": 8.559999
+  }
+ ]
+}

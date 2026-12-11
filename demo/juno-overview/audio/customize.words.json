@@ -1,0 +1,73 @@
+{
+ "text": "Make it yours. Rename it, change its colour, or use your own photo.",
+ "voice": "aura-2-thalia-en",
+ "model": "deepgram/aura-2",
+ "provider": "deepgram",
+ "timestamps": [
+  {
+   "text": "Make",
+   "startSec": 0.16,
+   "endSec": 0.48
+  },
+  {
+   "text": "it",
+   "startSec": 0.48,
+   "endSec": 0.64
+  },
+  {
+   "text": "yours.",
+   "startSec": 0.64,
+   "endSec": 1.3599999
+  },
+  {
+   "text": "Rename",
+   "startSec": 1.52,
+   "endSec": 2.08
+  },
+  {
+   "text": "it,",
+   "startSec": 2.08,
+   "endSec": 2.56
+  },
+  {
+   "text": "change",
+   "startSec": 2.56,
+   "endSec": 2.8
+  },
+  {
+   "text": "its",
+   "startSec": 2.8,
+   "endSec": 3.04
+  },
+  {
+   "text": "color,",
+   "startSec": 3.04,
+   "endSec": 3.7599998
+  },
+  {
+   "text": "or",
+   "startSec": 3.84,
+   "endSec": 4.0
+  },
+  {
+   "text": "use",
+   "startSec": 4.0,
+   "endSec": 4.24
+  },
+  {
+   "text": "your",
+   "startSec": 4.24,
+   "endSec": 4.48
+  },
+  {
+   "text": "own",
+   "startSec": 4.48,
+   "endSec": 4.72
+  },
+  {
+   "text": "photo.",
+   "startSec": 4.72,
+   "endSec": 5.12
+  }
+ ]
+}

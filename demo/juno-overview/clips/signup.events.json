@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "clip": "signup.mp4",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationSec": 8.866667,
+  "events": [
+    {
+      "type": "click",
+      "atMs": 337,
+      "x": 640,
+      "y": 183,
+      "label": "Say hi to Juno",
+      "selector": "role=button[name=\"Say hi to Juno\"]"
+    },
+    {
+      "type": "click",
+      "atMs": 1264,
+      "x": 728,
+      "y": 397,
+      "label": "Create account tab",
+      "selector": "role=tab[name=\"Create account\"]"
+    },
+    {
+      "type": "focus",
+      "atMs": 2201,
+      "selector": "role=textbox[name=\"Username\"]",
+      "label": "username"
+    },
+    {
+      "type": "type",
+      "atMs": 2819,
+      "text": "mallank",
+      "label": "username"
+    },
+    {
+      "type": "focus",
+      "atMs": 3251,
+      "selector": "role=textbox[name=\"Password\"]",
+      "label": "password"
+    },
+    {
+      "type": "type",
+      "atMs": 4518,
+      "text": "hiking-saturday",
+      "label": "password"
+    },
+    {
+      "type": "click",
+      "atMs": 4941,
+      "x": 640,
+      "y": 580,
+      "label": "Create account",
+      "selector": "form button[type=submit]"
+    }
+  ]
+}

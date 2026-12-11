@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "recall",
+  "target": "web",
+  "url": "http://localhost:3123/",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "setup": [
+    {
+      "type": "goto",
+      "url": "http://localhost:3123/"
+    },
+    {
+      "type": "type",
+      "text": "mallank",
+      "selectors": [
+        "role=textbox[name=\"Username\"]"
+      ],
+      "label": "username",
+      "cps": 80
+    },
+    {
+      "type": "type",
+      "text": "hiking-saturday",
+      "selectors": [
+        "role=textbox[name=\"Password\"]"
+      ],
+      "label": "password",
+      "cps": 80
+    },
+    {
+      "type": "click",
+      "selectors": [
+        "form button[type=submit]"
+      ],
+      "label": "Sign in"
+    },
+    {
+      "type": "wait",
+      "selector": "role=button[name=\"Type a message\"]"
+    }
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        "role=button[name=\"Type a message\"]"
+      ],
+      "label": "Keyboard"
+    },
+    {
+      "type": "type",
+      "text": "Plan a nice Saturday for me.",
+      "selectors": [
+        "role=textbox[name=\"Message\"]"
+      ],
+      "label": "message",
+      "cps": 24
+    },
+    {
+      "type": "click",
+      "selectors": [
+        "role=button[name=\"Send\"]"
+      ],
+      "label": "Send"
+    },
+    {
+      "type": "wait",
+      "selector": ".say:has-text(\"Priya\")"
+    },
+    {
+      "type": "dwell",
+      "ms": 2500,
+      "label": "read the reply"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "id": "customize",
+  "target": "web",
+  "url": "http://localhost:3123/",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "setup": [
+    {
+      "type": "goto",
+      "url": "http://localhost:3123/"
+    },
+    {
+      "type": "type",
+      "text": "mallank",
+      "selectors": [
+        "role=textbox[name=\"Username\"]"
+      ],
+      "label": "username",
+      "cps": 80
+    },
+    {
+      "type": "type",
+      "text": "hiking-saturday",
+      "selectors": [
+        "role=textbox[name=\"Password\"]"
+      ],
+      "label": "password",
+      "cps": 80
+    },
+    {
+      "type": "click",
+      "selectors": [
+        "form button[type=submit]"
+      ],
+      "label": "Sign in"
+    },
+    {
+      "type": "wait",
+      "selector": "role=button[name=\"Type a message\"]"
+    }
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        "role=button[name=\"Rename Juno\"]"
+      ],
+      "label": "Rename",
+      "dwellMs": 500
+    },
+    {
+      "type": "click",
+      "selectors": [
+        "role=textbox[name=\"Assistant name\"]"
+      ],
+      "label": "name field"
+    },
+    {
+      "type": "key",
+      "key": "End"
+    },
+    {
+      "type": "key",
+      "key": "Backspace"
+    },
+    {
+      "type": "key",
+      "key": "Backspace"
+    },
+    {
+      "type": "key",
+      "key": "Backspace"
+    },
+    {
+      "type": "key",
+      "key": "Backspace"
+    },
+    {
+      "type": "type",
+      "text": "Nova",
+      "selectors": [
+        "role=textbox[name=\"Assistant name\"]"
+      ],
+      "label": "new name",
+      "cps": 8
+    },
+    {
+      "type": "click",
+      "selectors": [
+        "role=button[name=\"Midnight\"]"
+      ],
+      "label": "Midnight colour",
+      "dwellMs": 700
+    },
+    {
+      "type": "highlight",
+      "selectors": [
+        "label.skin.upload"
+      ],
+      "ms": 1200,
+      "label": "Your photo"
+    },
+    {
+      "type": "dwell",
+      "ms": 1200,
+      "label": "Nova preview"
+    }
+  ]
+}

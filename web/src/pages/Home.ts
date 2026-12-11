@@ -323,10 +323,20 @@ const turnEvents = (token: string, sessionId: string, startIndex: number) =>
 // ---- Helpers ---------------------------------------------------------------------
 
 const MOOD_TAG = /\[\s*mood\s*:\s*([a-z-]+)\s*\]\s*/i
+/** The model sometimes answers in markdown despite instructions; show it as plain text. */
+const plainText = (text: string): string =>
+  text
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^\s*\*\s+/gm, "- ")
+    .replace(/`([^`]+)`/g, "$1")
+    .trim()
+
 const parseMood = (raw: string): { readonly mood: string | null; readonly text: string } => {
   const m = MOOD_TAG.exec(raw)
   const mood = m?.[1]?.toLowerCase() ?? null
-  return { mood: mood && isMood(mood) ? mood : null, text: raw.replace(/\[\s*mood\s*:\s*[a-z-]+\s*\]\s*/gi, "").trim() }
+  return { mood: mood && isMood(mood) ? mood : null, text: plainText(raw.replace(/\[\s*mood\s*:\s*[a-z-]+\s*\]\s*/gi, "")) }
 }
 
 const restMoodFor = (profile: Profile) => (profile.today.partOfDay === "night" ? "sleepy" : "neutral")

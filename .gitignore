@@ -9,3 +9,9 @@ node_modules/
 web/dist/
 web/node_modules/
 agent/lib/web-assets.ts
+demo/*/remotion/node_modules/
+demo/*/qa/
+demo/*/out/
+demo/*/clips/*.raw.*
+demo/*/.cache/
+demo/*/clips/.rawvideo/

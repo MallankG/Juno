@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "clip": "customize.mp4",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationSec": 6.8,
+  "events": [
+    {
+      "type": "click",
+      "atMs": 292,
+      "x": 640,
+      "y": 339,
+      "label": "Rename",
+      "selector": "role=button[name=\"Rename Juno\"]"
+    },
+    {
+      "type": "click",
+      "atMs": 782,
+      "x": 640,
+      "y": 274,
+      "label": "name field",
+      "selector": "role=textbox[name=\"Assistant name\"]"
+    },
+    {
+      "type": "key",
+      "atMs": 1126,
+      "key": "End",
+      "label": "End"
+    },
+    {
+      "type": "key",
+      "atMs": 1400,
+      "key": "Backspace",
+      "label": "Backspace"
+    },
+    {
+      "type": "key",
+      "atMs": 1672,
+      "key": "Backspace",
+      "label": "Backspace"
+    },
+    {
+      "type": "key",
+      "atMs": 1945,
+      "key": "Backspace",
+      "label": "Backspace"
+    },
+    {
+      "type": "key",
+      "atMs": 2216,
+      "key": "Backspace",
+      "label": "Backspace"
+    },
+    {
+      "type": "focus",
+      "atMs": 2698,
+      "selector": "role=textbox[name=\"Assistant name\"]",
+      "label": "new name"
+    },
+    {
+      "type": "type",
+      "atMs": 3161,
+      "text": "Nova",
+      "label": "new name"
+    },
+    {
+      "type": "click",
+      "atMs": 3469,
+      "x": 574,
+      "y": 578,
+      "label": "Midnight colour",
+      "selector": "role=button[name=\"Midnight\"]"
+    },
+    {
+      "type": "highlight",
+      "atMs": 4712,
+      "x": 441,
+      "y": 436,
+      "width": 123,
+      "height": 123,
+      "label": "Your photo"
+    }
+  ],
+  "retime": {
+    "rawSec": 7.5,
+    "factor": 0.9066666666666666,
+    "clamped": false
+  }
+}

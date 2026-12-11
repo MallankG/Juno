@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "signup",
+  "target": "web",
+  "url": "http://localhost:3123/",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        "role=button[name=\"Say hi to Juno\"]"
+      ],
+      "label": "Say hi to Juno",
+      "dwellMs": 900
+    },
+    {
+      "type": "click",
+      "selectors": [
+        "role=tab[name=\"Create account\"]"
+      ],
+      "label": "Create account tab"
+    },
+    {
+      "type": "type",
+      "text": "mallank",
+      "selectors": [
+        "role=textbox[name=\"Username\"]"
+      ],
+      "label": "username",
+      "cps": 12
+    },
+    {
+      "type": "type",
+      "text": "hiking-saturday",
+      "selectors": [
+        "role=textbox[name=\"Password\"]"
+      ],
+      "label": "password",
+      "cps": 12
+    },
+    {
+      "type": "click",
+      "selectors": [
+        "form button[type=submit]"
+      ],
+      "label": "Create account",
+      "dwellMs": 2500
+    },
+    {
+      "type": "wait",
+      "selector": "role=button[name=\"Type a message\"]"
+    },
+    {
+      "type": "dwell",
+      "ms": 1500,
+      "label": "home"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+ "text": "Connect Google, and every morning Juno writes your brief, proposes calendar events you approve first, and drafts replies it never sends.",
+ "voice": "aura-2-thalia-en",
+ "model": "deepgram/aura-2",
+ "provider": "deepgram",
+ "timestamps": [
+  {
+   "text": "Connect",
+   "startSec": 0.32,
+   "endSec": 0.71999997
+  },
+  {
+   "text": "Google",
+   "startSec": 0.71999997,
+   "endSec": 1.12
+  },
+  {
+   "text": "and",
+   "startSec": 1.12,
+   "endSec": 1.36
+  },
+  {
+   "text": "every",
+   "startSec": 1.36,
+   "endSec": 1.5999999
+  },
+  {
+   "text": "morning",
+   "startSec": 1.5999999,
+   "endSec": 1.8399999
+  },
+  {
+   "text": "Juno",
+   "startSec": 1.8399999,
+   "endSec": 2.32
+  },
+  {
+   "text": "writes",
+   "startSec": 2.32,
+   "endSec": 2.56
+  },
+  {
+   "text": "your",
+   "startSec": 2.56,
+   "endSec": 2.72
+  },
+  {
+   "text": "brief,",
+   "startSec": 2.72,
+   "endSec": 3.36
+  },
+  {
+   "text": "proposes",
+   "startSec": 3.36,
+   "endSec": 3.84
+  },
+  {
+   "text": "calendar",
+   "startSec": 3.84,
+   "endSec": 4.24
+  },
+  {
+   "text": "events",
+   "startSec": 4.24,
+   "endSec": 4.56
+  },
+  {
+   "text": "you",
+   "startSec": 4.56,
+   "endSec": 4.72
+  },
+  {
+   "text": "approve",
+   "startSec": 4.72,
+   "endSec": 5.04
+  },
+  {
+   "text": "first,",
+   "startSec": 5.04,
+   "endSec": 5.7599998
+  },
+  {
+   "text": "and",
+   "startSec": 5.7599998,
+   "endSec": 5.92
+  },
+  {
+   "text": "drafts",
+   "startSec": 5.92,
+   "endSec": 6.3999996
+  },
+  {
+   "text": "replies",
+   "startSec": 6.3999996,
+   "endSec": 6.72
+  },
+  {
+   "text": "it",
+   "startSec": 6.72,
+   "endSec": 6.96
+  },
+  {
+   "text": "never",
+   "startSec": 6.96,
+   "endSec": 7.2
+  },
+  {
+   "text": "sends",
+   "startSec": 7.2,
+   "endSec": 7.7599998
+  }
+ ]
+}

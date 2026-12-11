@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "clip": "recall.mp4",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationSec": 9.4,
+  "events": [
+    {
+      "type": "click",
+      "atMs": 409,
+      "x": 48,
+      "y": 667,
+      "label": "Keyboard",
+      "selector": "role=button[name=\"Type a message\"]"
+    },
+    {
+      "type": "focus",
+      "atMs": 1601,
+      "selector": "role=textbox[name=\"Message\"]",
+      "label": "message"
+    },
+    {
+      "type": "type",
+      "atMs": 2880,
+      "text": "Plan a nice Saturday for me.",
+      "label": "message"
+    },
+    {
+      "type": "click",
+      "atMs": 3359,
+      "x": 1229,
+      "y": 683,
+      "label": "Send",
+      "selector": "role=button[name=\"Send\"]"
+    }
+  ],
+  "retime": {
+    "rawSec": 10.1,
+    "factor": 0.9306930693069307,
+    "clamped": false
+  }
+}

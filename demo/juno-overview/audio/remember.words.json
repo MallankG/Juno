@@ -1,0 +1,108 @@
+{
+ "text": "Tell it something about your life. Juno saves it to long-term memory, so you never have to repeat yourself.",
+ "voice": "aura-2-thalia-en",
+ "model": "deepgram/aura-2",
+ "provider": "deepgram",
+ "timestamps": [
+  {
+   "text": "Tell",
+   "startSec": 0.0,
+   "endSec": 0.32
+  },
+  {
+   "text": "it",
+   "startSec": 0.32,
+   "endSec": 0.48
+  },
+  {
+   "text": "something",
+   "startSec": 0.48,
+   "endSec": 0.71999997
+  },
+  {
+   "text": "about",
+   "startSec": 0.71999997,
+   "endSec": 0.96
+  },
+  {
+   "text": "your",
+   "startSec": 0.96,
+   "endSec": 1.1999999
+  },
+  {
+   "text": "life.",
+   "startSec": 1.1999999,
+   "endSec": 1.76
+  },
+  {
+   "text": "Juno",
+   "startSec": 1.92,
+   "endSec": 2.3999999
+  },
+  {
+   "text": "saves",
+   "startSec": 2.3999999,
+   "endSec": 2.6399999
+  },
+  {
+   "text": "it",
+   "startSec": 2.6399999,
+   "endSec": 2.8
+  },
+  {
+   "text": "to",
+   "startSec": 2.8,
+   "endSec": 3.04
+  },
+  {
+   "text": "long",
+   "startSec": 3.04,
+   "endSec": 3.28
+  },
+  {
+   "text": "term",
+   "startSec": 3.28,
+   "endSec": 3.52
+  },
+  {
+   "text": "memory,",
+   "startSec": 3.52,
+   "endSec": 4.16
+  },
+  {
+   "text": "so",
+   "startSec": 4.16,
+   "endSec": 4.4
+  },
+  {
+   "text": "you",
+   "startSec": 4.4,
+   "endSec": 4.56
+  },
+  {
+   "text": "never",
+   "startSec": 4.56,
+   "endSec": 4.88
+  },
+  {
+   "text": "have",
+   "startSec": 4.88,
+   "endSec": 5.04
+  },
+  {
+   "text": "to",
+   "startSec": 5.04,
+   "endSec": 5.2
+  },
+  {
+   "text": "repeat",
+   "startSec": 5.2,
+   "endSec": 5.52
+  },
+  {
+   "text": "yourself.",
+   "startSec": 5.52,
+   "endSec": 5.8399997
+  }
+ ]
+}

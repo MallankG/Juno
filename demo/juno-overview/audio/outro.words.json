@@ -1,0 +1,68 @@
+{
+ "text": "Juno is built with eve, and it's open source. Try it today.",
+ "voice": "aura-2-thalia-en",
+ "model": "deepgram/aura-2",
+ "provider": "deepgram",
+ "timestamps": [
+  {
+   "text": "Juno",
+   "startSec": 0.0,
+   "endSec": 0.48
+  },
+  {
+   "text": "is",
+   "startSec": 0.48,
+   "endSec": 0.71999997
+  },
+  {
+   "text": "built",
+   "startSec": 0.71999997,
+   "endSec": 0.88
+  },
+  {
+   "text": "with",
+   "startSec": 0.88,
+   "endSec": 1.04
+  },
+  {
+   "text": "eve,",
+   "startSec": 1.04,
+   "endSec": 1.76
+  },
+  {
+   "text": "and",
+   "startSec": 1.76,
+   "endSec": 2.0
+  },
+  {
+   "text": "it's",
+   "startSec": 2.0,
+   "endSec": 2.24
+  },
+  {
+   "text": "open",
+   "startSec": 2.24,
+   "endSec": 2.48
+  },
+  {
+   "text": "source.",
+   "startSec": 2.48,
+   "endSec": 3.1999998
+  },
+  {
+   "text": "Try",
+   "startSec": 3.36,
+   "endSec": 3.6
+  },
+  {
+   "text": "it",
+   "startSec": 3.6,
+   "endSec": 3.76
+  },
+  {
+   "text": "today.",
+   "startSec": 3.76,
+   "endSec": 4.08
+  }
+ ]
+}

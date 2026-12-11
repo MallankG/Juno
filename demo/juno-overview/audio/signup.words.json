@@ -1,0 +1,123 @@
+{
+ "text": "Sign up in seconds. Juno runs in your browser or installs on your phone, with a little character whose face follows its mood.",
+ "voice": "aura-2-thalia-en",
+ "model": "deepgram/aura-2",
+ "provider": "deepgram",
+ "timestamps": [
+  {
+   "text": "Sign",
+   "startSec": 0.0,
+   "endSec": 0.39999998
+  },
+  {
+   "text": "up",
+   "startSec": 0.39999998,
+   "endSec": 0.56
+  },
+  {
+   "text": "in",
+   "startSec": 0.56,
+   "endSec": 0.79999995
+  },
+  {
+   "text": "seconds.",
+   "startSec": 0.79999995,
+   "endSec": 1.52
+  },
+  {
+   "text": "Juno",
+   "startSec": 1.8399999,
+   "endSec": 2.32
+  },
+  {
+   "text": "runs",
+   "startSec": 2.32,
+   "endSec": 2.56
+  },
+  {
+   "text": "in",
+   "startSec": 2.56,
+   "endSec": 2.72
+  },
+  {
+   "text": "your",
+   "startSec": 2.72,
+   "endSec": 2.8
+  },
+  {
+   "text": "browser",
+   "startSec": 2.8,
+   "endSec": 3.1999998
+  },
+  {
+   "text": "or",
+   "startSec": 3.1999998,
+   "endSec": 3.52
+  },
+  {
+   "text": "installs",
+   "startSec": 3.52,
+   "endSec": 4.0
+  },
+  {
+   "text": "on",
+   "startSec": 4.0,
+   "endSec": 4.16
+  },
+  {
+   "text": "your",
+   "startSec": 4.16,
+   "endSec": 4.4
+  },
+  {
+   "text": "phone,",
+   "startSec": 4.4,
+   "endSec": 4.96
+  },
+  {
+   "text": "with",
+   "startSec": 5.04,
+   "endSec": 5.2
+  },
+  {
+   "text": "a",
+   "startSec": 5.2,
+   "endSec": 5.3599997
+  },
+  {
+   "text": "little",
+   "startSec": 5.3599997,
+   "endSec": 5.52
+  },
+  {
+   "text": "character",
+   "startSec": 5.52,
+   "endSec": 5.92
+  },
+  {
+   "text": "whose",
+   "startSec": 5.92,
+   "endSec": 6.24
+  },
+  {
+   "text": "face",
+   "startSec": 6.24,
+   "endSec": 6.56
+  },
+  {
+   "text": "follows",
+   "startSec": 6.56,
+   "endSec": 6.96
+  },
+  {
+   "text": "its",
+   "startSec": 6.96,
+   "endSec": 7.2
+  },
+  {
+   "text": "mood.",
+   "startSec": 7.2,
+   "endSec": 7.44
+  }
+ ]
+}
