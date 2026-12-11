@@ -1,0 +1,59 @@
+1
+00:00:03,122 --> 00:00:03,859
+Meet Juno.
+
+2
+00:00:03,859 --> 00:00:09,530
+A personal assistant that pulls your day together, and learns you as it goes.
+
+3
+00:00:09,531 --> 00:00:10,753
+Sign up in seconds.
+
+4
+00:00:10,753 --> 00:00:14,034
+Juno runs in your browser or installs on your phone
+
+5
+00:00:14,034 --> 00:00:17,379
+with a little character whose face follows its mood.
+
+6
+00:00:17,380 --> 00:00:21,964
+Tell it something about your life, and Juno saves it to long-term memory.
+
+7
+00:00:27,991 --> 00:00:31,139
+Connect Google, and Juno writes your morning brief
+
+8
+00:00:31,139 --> 00:00:33,909
+triages your mail into drafts it never sends
+
+9
+00:00:33,909 --> 00:00:36,175
+and preps you for your next meeting.
+
+10
+00:00:36,180 --> 00:00:38,219
+Later, ask it to plan your Saturday.
+
+11
+00:00:38,219 --> 00:00:42,468
+It remembers the hiking, and that Priya is visiting, and plans around both.
+
+12
+00:00:46,698 --> 00:00:47,752
+Make it yours.
+
+13
+00:00:47,752 --> 00:00:51,666
+Rename it, change its colour, or use your own photo.
+
+14
+00:00:54,213 --> 00:00:57,323
+Juno is built with eve, and it's open source.
+
+15
+00:00:57,323 --> 00:00:58,221
+Try it today.

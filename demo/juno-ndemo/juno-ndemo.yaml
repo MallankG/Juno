@@ -1,0 +1,246 @@
+titleCard:
+  title: "Juno"
+  subtitle: "A personal AI that learns you · built with eve"
+  duration: 3000
+app:
+  url: "http://localhost:3123/"
+  viewport:
+    width: 1280
+    height: 720
+  scale: 2
+  zoom: 1
+  colorScheme: "light"
+  setup:
+    - run: "./demo/juno-ndemo/fixtures/reset-app.sh"
+    - type: "click"
+      target:
+        role: "button"
+        name: "Settings"
+      done:
+        visible: "dialog.sheet[open]"
+      if:
+        visible: "header button[aria-label=Settings]"
+    - type: "scroll"
+      target:
+        role: "button"
+        name: "Sign out"
+      if:
+        visible: "dialog.sheet[open]"
+    - type: "click"
+      target:
+        role: "button"
+        name: "Sign out"
+      done:
+        visible: "form button[type=submit]"
+      if:
+        visible: "dialog.sheet[open]"
+tts:
+  provider: "deepgram"
+  voice: "aura-2-thalia-en"
+  speed: 1
+recording:
+  outputDir: "."
+  fps: 30
+segments:
+  - id: "intro"
+    narration: "Meet Juno. A personal assistant that pulls your day together, and learns you as it goes."
+    intent: "greet the avatar on the sign-in screen"
+    actions:
+      - type: "click"
+        target:
+          role: "button"
+          name: "Say hi to Juno"
+        done:
+          stable: 300
+      - type: "wait"
+        duration: 1500
+    timing: "parallel"
+    audioDuration: 6408
+    videoDuration: 6409
+  - id: "signup"
+    narration: "Sign up in seconds. Juno runs in your browser or installs on your phone, with a little character whose face follows its mood."
+    intent: "create an account and land on the home screen"
+    actions:
+      - type: "click"
+        target:
+          role: "tab"
+          name: "Create account"
+        done:
+          stable: 300
+      - type: "type"
+        target:
+          role: "textbox"
+          name: "Username"
+        text: "mallank"
+        delay: 90
+      - type: "type"
+        target:
+          role: "textbox"
+          name: "Password"
+        text: "hiking-saturday"
+        delay: 60
+      - type: "click"
+        target:
+          role: "button"
+          name: "Create account"
+        done:
+          visible: "button[aria-label=\"Type a message\"]"
+          timeout: 30000
+      - type: "wait"
+        duration: 1500
+    timing: "parallel"
+    audioDuration: 7848
+    videoDuration: 7849
+  - id: "remember"
+    narration: "Tell it something about your life, and Juno saves it to long-term memory."
+    intent: "type a fact about hiking and Priya and send it; wait for the reply"
+    actions:
+      - type: "click"
+        target:
+          role: "button"
+          name: "Type a message"
+        done:
+          visible: "input[aria-label=\"Message\"]"
+      - type: "type"
+        target:
+          role: "textbox"
+          name: "Message"
+        text: "Remember that I love hiking, and my sister Priya visits on Saturday."
+        delay: 40
+      - type: "click"
+        target:
+          role: "button"
+          name: "Send"
+        done:
+          text:
+            selector: ".say"
+            has: "Priya"
+          timeout: 120000
+      - type: "wait"
+        duration: 2500
+    timing: "parallel"
+    audioDuration: 4584
+    videoDuration: 10611
+  - id: "day"
+    narration: "Connect Google, and Juno writes your morning brief, triages your mail into drafts it never sends, and preps you for your next meeting."
+    intent: "hover the Tomorrow, Triage mail and Next meeting shortcuts"
+    actions:
+      - type: "hover"
+        target:
+          selector: "nav[aria-label=Suggestions] button:nth-of-type(2)"
+      - type: "wait"
+        duration: 1200
+      - type: "hover"
+        target:
+          selector: "nav[aria-label=Suggestions] button:nth-of-type(3)"
+      - type: "wait"
+        duration: 1200
+      - type: "hover"
+        target:
+          selector: "nav[aria-label=Suggestions] button:nth-of-type(4)"
+      - type: "wait"
+        duration: 1200
+    timing: "parallel"
+    audioDuration: 8184
+    videoDuration: 8189
+  - id: "recall"
+    narration: "Later, ask it to plan your Saturday. It remembers the hiking, and that Priya is visiting, and plans around both."
+    intent: "ask for a Saturday plan and show the reply"
+    actions:
+      - type: "click"
+        target:
+          role: "textbox"
+          name: "Message"
+        done:
+          stable: 200
+      - type: "type"
+        target:
+          role: "textbox"
+          name: "Message"
+        text: "Plan a nice Saturday for me."
+        delay: 45
+      - type: "click"
+        target:
+          role: "button"
+          name: "Send"
+        done:
+          text:
+            selector: ".say"
+            has: "hik"
+          timeout: 150000
+      - type: "wait"
+        duration: 4000
+    timing: "parallel"
+    audioDuration: 6288
+    videoDuration: 10518
+  - id: "customize"
+    narration: "Make it yours. Rename it, change its colour, or use your own photo."
+    intent: "open rename, type Nova, pick the Midnight colour, point at Your photo"
+    actions:
+      - type: "click"
+        target:
+          role: "button"
+          name: "Rename Juno"
+        done:
+          visible: "input[aria-label=\"Assistant name\"]"
+      - type: "click"
+        target:
+          role: "textbox"
+          name: "Assistant name"
+        done:
+          stable: 200
+      - type: "press"
+        key: "End"
+      - type: "press"
+        key: "Backspace"
+      - type: "press"
+        key: "Backspace"
+      - type: "press"
+        key: "Backspace"
+      - type: "press"
+        key: "Backspace"
+      - type: "type"
+        target:
+          role: "textbox"
+          name: "Assistant name"
+        text: "Nova"
+        delay: 150
+      - type: "click"
+        target:
+          role: "button"
+          name: "Midnight"
+        done:
+          stable: 300
+      - type: "wait"
+        duration: 800
+      - type: "hover"
+        target:
+          text: "Your photo"
+      - type: "scroll"
+        target:
+          role: "button"
+          name: "Save"
+      - type: "click"
+        target:
+          role: "button"
+          name: "Save"
+        done:
+          stable: 600
+          timeout: 10000
+    timing: "parallel"
+    audioDuration: 4968
+    videoDuration: 7515
+  - id: "outro"
+    narration: "Juno is built with eve, and it's open source. Try it today."
+    intent: "hold on the customised assistant"
+    actions:
+      - type: "press"
+        key: "Escape"
+        done:
+          hidden: "dialog.sheet[open]"
+          timeout: 5000
+      - type: "wait"
+        duration: 3500
+    timing: "parallel"
+    audioDuration: 4008
+    videoDuration: 4008

@@ -15,3 +15,8 @@ demo/*/out/
 demo/*/clips/*.raw.*
 demo/*/.cache/
 demo/*/clips/.rawvideo/
+demo/*/.store.json
+demo/*/.server.log
+.ndemo/
+demo/*/video-raw/
+demo/juno-ndemo/juno-ndemo.mp4
