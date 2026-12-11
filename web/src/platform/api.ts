@@ -69,10 +69,20 @@ export const streamTail = async (token: string, sessionId: string): Promise<numb
   const res = await request(token, `/eve/v1/session/${sessionId}/stream?startIndex=0&follow=false`)
   if (res.status === 409 || res.status === 410) throw new ApiFailure("The session is no longer active.", res.status)
   if (!res.ok) throw new ApiFailure(explain(res.status, res.headers.get("retry-after"), null), res.status)
-  const header = res.headers.get("x-eve-stream-tail-index")
+  // Count the records ourselves. The x-eve-stream-tail-index header points at
+  // the last record (the previous turn's turn.settled), not past it, so starting
+  // there made every follow-up message end before its reply arrived.
   const text = await res.text()
-  if (header !== null && !Number.isNaN(Number(header))) return Number(header)
-  return text.split("\n").filter(Boolean).length
+  return text.split("\n").filter((line) => {
+    const trimmed = line.trim()
+    if (!trimmed) return false
+    try {
+      const parsed: unknown = JSON.parse(trimmed)
+      return !(parsed && typeof parsed === "object" && "$eve" in parsed)
+    } catch {
+      return true
+    }
+  }).length
 }
 
 export interface StreamEvent {

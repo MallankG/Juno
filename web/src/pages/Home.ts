@@ -71,7 +71,7 @@ export const HomeMessage = UiSchema.TaggedEnum({
   FailedTranscribe: { reason: Schema.String },
   CompletedSpeak: {},
   FailedSpeak: { reason: Schema.String },
-  SucceededAnswerApproval: {},
+  SucceededAnswerApproval: { sessionId: Schema.String, startIndex: Schema.Number },
   FailedAnswerApproval: { reason: Schema.String },
   SucceededUpdateProfile: { profile: Profile, note: Schema.String },
   FailedAccountAction: { reason: Schema.String },
@@ -122,9 +122,14 @@ const AnswerApproval = Command.make(
   "AnswerApproval",
   { args: { token: Schema.String, sessionId: Schema.String, interactionId: Schema.String, optionId: Schema.String } },
   ({ interactionId, optionId, sessionId, token }) =>
-    Effect.tryPromise(() => call(token, `/eve/v1/session/${sessionId}`, { body: { answers: [{ interactionId, optionId }] } })).pipe(
+    Effect.tryPromise(async () => {
+      // Read the tail first: the turn resumes as soon as the answer lands.
+      const startIndex = await streamTail(token, sessionId)
+      await call(token, `/eve/v1/session/${sessionId}`, { body: { answers: [{ interactionId, optionId }] } })
+      return { sessionId, startIndex }
+    }).pipe(
       Effect.match({
-        onSuccess: () => HomeMessage.SucceededAnswerApproval(),
+        onSuccess: (r) => HomeMessage.SucceededAnswerApproval(r),
         onFailure: (error) => HomeMessage.FailedAnswerApproval({ reason: reasonOf(error).reason })
       })
     )
@@ -637,7 +642,9 @@ export const Home = HomeDef.make({
       $.model.phase !== "Speaking" ? $.model : $.evolve({ phase: "Idle" }).run(PauseMood.make({ ms: 5000, seq: $.model.moodSeq })),
     FailedSpeak: ($, { reason }) =>
       $.evolve({ phase: "Idle", note: reason.startsWith("Please sign in") ? reason : "Voice is unavailable right now." }).run(PauseMood.make({ ms: 5000, seq: $.model.moodSeq })),
-    SucceededAnswerApproval: ($) => $.model,
+    // Follow the resumed turn so the reply after an approval shows up.
+    SucceededAnswerApproval: ($, { sessionId, startIndex }) =>
+      $.evolve({ turn: { sessionId, startIndex, seq: $.model.turnSeq + 1 }, turnSeq: (n) => n + 1 }),
     FailedAnswerApproval: ($, { reason }) => $.evolve({ phase: "Idle", note: reason, mood: "concerned", moodSeq: (n) => n + 1 }),
     SucceededUpdateProfile: ($, { note, profile }) =>
       $.evolve({ saving: false, form: formFor(profile), toast: { id: $.model.moodSeq + 1000, text: note }, mood: "happy", moodSeq: (n) => n + 1 })
