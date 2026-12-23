@@ -127,11 +127,14 @@ export const AuthScreen = Html.component({
   view: (h, model) =>
     h.main.class("screen", "auth").children(
       FxLayer(h, { burstId: model.burstId, effect: "confetti", season: "" }),
-      h.button.class("avatar-btn").attrs({ type: "button", "aria-label": "Say hi to Juno" }).on("click", AuthScreenMessage.PressedAvatar()).children(
-        Avatar(h, { props: { uid: "auth", skin: "juno", mood: model.mood, talking: false, accessory: null, image: null, name: "Juno" } })
+      h.div.class("auth-head").children(
+        h.button.class("avatar-btn").attrs({ type: "button", "aria-label": "Say hi to Juno" }).on("click", AuthScreenMessage.PressedAvatar()).children(
+          Avatar(h, { props: { uid: "auth", skin: "juno", mood: model.mood, talking: false, accessory: null, image: null, name: "Juno" } })
+        ),
+        h.span.class("label").children("JUNO · PERSONAL ASSISTANT")
       ),
-      h.h1("Hi, I'm Juno"),
-      h.p.class("lead").children("Your personal assistant. I learn what matters to you."),
+      h.h1("Hi, I'm Juno."),
+      h.p.class("lead").children("I read your calendar and mail, tell you what ", h.em("matters"), ", and remember what you tell me."),
       h.div.class("seg").attr("role", "tablist").children(
         h.button.class(!model.signUp && "on").attrs({ type: "button", role: "tab", "aria-selected": String(!model.signUp) })
           .on("click", AuthScreenMessage.ClickedSignInTab()).children("Sign in"),

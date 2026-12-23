@@ -33,7 +33,7 @@ It is a personal project. It started as an entry for the eve.dev Builder Challen
 | **Weekly review** | Sunday 18:00: what went well, what's coming, three suggestions. |
 | **Long-term memory** | Facts about you are stored and recalled per person. A nightly job updates or forgets facts based on your corrections. |
 | **Voice** | Tap the mic, speak, hear the answer. |
-| **Character avatar** | An animated face that blinks, follows your finger, thinks while working and shows a mood with every reply. Festivals and birthdays get their own look. |
+| **Ember** | Juno's face: a glowing disc whose feelings live in its eyes. It blinks, follows your finger, thinks while working and shows a mood with every reply. Festivals and birthdays get their own hat. |
 | **Make it yours** | Rename the assistant, pick a colour, or upload your own photo. |
 | **Multi-user** | Every account has its own memory, Google connection, settings and notifications. |
 | **Installable** | A PWA: add it to your home screen on iOS or Android. |
@@ -226,7 +226,6 @@ Everything runs on free tiers at personal scale. Groq's free tier is the tight o
 
 ## Roadmap
 
-- A redesigned interface and a new character for the avatar
 - Meeting prep: a short brief before each event with related mail threads
 - Better recall ranking and a "what do you know about me" page with edit and delete
 

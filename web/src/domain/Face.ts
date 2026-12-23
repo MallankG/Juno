@@ -1,23 +1,21 @@
 /**
- * Juno's face as data: colour skins, moods (brows, eyes, mouth, cheeks, tilt,
+ * Ember, Juno's face, as data: colour skins, moods (brows, eyes, mouth, tilt,
  * gaze) and festive accessories. The Avatar component draws these.
  */
 
 export interface Skin {
-  readonly stops: readonly [string, string, string]
-  readonly cheek: string
-  readonly glow: string
+  /** Ember's colour, and the app's one accent colour. Text on it is near-black. */
   readonly accent: string
   readonly label: string
 }
 
 export const SKINS: Record<string, Skin> = {
-  juno: { stops: ["#ffe2b8", "#ff9a6b", "#7c4ddb"], cheek: "#ff6b9a", glow: "rgba(255,154,107,.35)", accent: "#7c4ddb", label: "Juno" },
-  mint: { stops: ["#eafff4", "#7fdcb0", "#1f8a70"], cheek: "#ff8fa3", glow: "rgba(127,220,176,.35)", accent: "#1f8a70", label: "Mint" },
-  ocean: { stops: ["#e0f7ff", "#5cc8f0", "#2357c9"], cheek: "#ff8fb1", glow: "rgba(92,200,240,.35)", accent: "#2357c9", label: "Ocean" },
-  sunset: { stops: ["#fff1c1", "#ffa94d", "#e2483d"], cheek: "#ff5d73", glow: "rgba(255,169,77,.38)", accent: "#e2483d", label: "Sunset" },
-  midnight: { stops: ["#d3dcff", "#7a6cff", "#2b2165"], cheek: "#ff86c8", glow: "rgba(122,108,255,.35)", accent: "#6c5ce7", label: "Midnight" },
-  rose: { stops: ["#ffe4ef", "#ff8fb8", "#b83280"], cheek: "#ff4f8b", glow: "rgba(255,143,184,.35)", accent: "#b83280", label: "Rose" }
+  juno: { accent: "#FFB21A", label: "Amber" },
+  mint: { accent: "#5EE3A6", label: "Mint" },
+  ocean: { accent: "#62C6FF", label: "Ocean" },
+  sunset: { accent: "#FF7A45", label: "Sunset" },
+  midnight: { accent: "#A991FF", label: "Midnight" },
+  rose: { accent: "#FF86BD", label: "Rose" }
 }
 export const SKIN_IDS = Object.keys(SKINS)
 export const skinOf = (id: string): Skin => SKINS[id] ?? SKINS.juno!
@@ -42,7 +40,7 @@ export interface MoodShape {
 
 export const MOODS: Record<string, MoodShape> = {
   neutral: { lift: 0, angle: 0, smile: 7, open: 0, width: 1, skew: 0, eyes: "open", cheeks: 0.25, tilt: 0, look: null },
-  happy: { lift: 3, angle: -1, smile: 14, open: 5, width: 1, skew: 0, eyes: "open", cheeks: 0.55, tilt: 0, look: null },
+  happy: { lift: 3, angle: -1, smile: 14, open: 5, width: 1, skew: 0, eyes: "happy", cheeks: 0.55, tilt: 0, look: null },
   excited: { lift: 6, angle: 0, smile: 15, open: 13, width: 1.05, skew: 0, eyes: "happy", cheeks: 0.8, tilt: 0, look: null, bounce: true },
   celebrating: { lift: 6, angle: 0, smile: 16, open: 14, width: 1.1, skew: 0, eyes: "happy", cheeks: 0.85, tilt: 0, look: null, bounce: true },
   calm: { lift: 0, angle: 0, smile: 8, open: 0, width: 0.9, skew: 0, eyes: "soft", cheeks: 0.35, tilt: 0, look: null },
@@ -58,12 +56,15 @@ export const MOODS: Record<string, MoodShape> = {
 export const moodOf = (id: string): MoodShape => MOODS[id] ?? MOODS.neutral!
 export const isMood = (id: string): boolean => id in MOODS
 
-export const browPaths = (m: MoodShape): readonly [string, string] => {
-  const y = 92 - m.lift
-  return [
-    `M74 ${y + 2} Q89 ${y - 6 - m.angle / 2} 104 ${y - m.angle}`,
-    `M136 ${y - m.angle} Q151 ${y - 6 - m.angle / 2} 166 ${y + 2}`
-  ]
+/**
+ * Ember's brows, only for moods that need them (worried or cross). A positive
+ * angle lifts the inner ends, which reads as worry; a negative one, as cross.
+ */
+export const browPaths = (m: MoodShape): readonly [string, string] | null => {
+  if (Math.abs(m.angle) < 6) return null
+  const y = 76 - m.lift
+  const a = m.angle * 0.9
+  return [`M74 ${y + a / 2} L106 ${y - a / 2}`, `M166 ${y + a / 2} L134 ${y - a / 2}`]
 }
 
 /** The mouth for a mood, and whether it's open (filled). */

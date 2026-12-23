@@ -686,37 +686,47 @@ export const Home = HomeDef.make({
     const skin = skinOf(profile.avatar)
     const festival = profile.today.festival
     const name = firstName(profile)
-    const hello = ({ morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening", night: "Hello, night owl" } as Record<string, string>)[profile.today.partOfDay] ?? "Hello"
+    const greeting = GREETINGS[profile.today.partOfDay] ?? "Hello."
+    const listening = model.phase === "Listening"
+    const busy = model.phase === "Thinking" || model.phase === "Transcribing"
     const status =
-      model.phase === "Listening" ? "Listening. Tap to send" :
+      listening ? "Listening. Tap to send" :
       model.phase === "Transcribing" ? "Got it…" :
       model.phase === "Thinking" ? (model.activity ? `${model.activity}…` : "Thinking…") :
       model.phase === "Speaking" ? (model.speakOn ? "Tap the mic to interrupt" : "") :
       model.note || `Tap the mic and talk to ${profile.agentName}`
     const date = new Date(`${profile.today.date}T12:00:00`)
+    const dateline = `${profile.today.weekday.slice(0, 3)} ${date.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`.toUpperCase()
+    const talking = model.you !== ""
 
-    return h.main.class("screen", "home", model.phase === "Listening" && "listening").style({ "--accent": skin.accent, "--glow": skin.glow }).children(
+    return h.main.class("screen", "home", listening && "listening").style({ "--accent": skin.accent }).children(
       FxLayer(h, { burstId: model.burstId, effect: model.burstEffect, season: model.seasonOn ? profile.today.season : "" }),
       model.toast && h.div.class("toast").attr("role", "status").children(model.toast.text),
 
       h.header.class("top").children(
-        h.div(
-          h.div.class("hello").children(`${hello}${name ? `, ${name}` : ""}`),
-          h.div.class("dateline").children(`${profile.today.weekday} · ${date.toLocaleDateString(undefined, { month: "short", day: "numeric" })}`)
-        ),
-        h.button.class("icon-btn").attrs({ type: "button", "aria-label": "Settings" }).on("click", HomeMessage.ClickedSettings()).children(
-          h.svg.attrs({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round" }).children(
-            h.circle.attrs({ cx: "12", cy: "12", r: "3" }),
-            h.path.attrs({ d: "M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" })
+        h.span.class("wordmark").children(profile.agentName.toLowerCase()),
+        h.div.class("top-right").children(
+          h.span.class("dateline").children(dateline),
+          h.button.class("icon-btn").attrs({ type: "button", "aria-label": "Conversation" }).on("click", HomeMessage.ClickedHistory()).children(
+            h.svg.attrs({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "aria-hidden": "true" }).children(
+              h.path.attrs({ d: "M4 6h16M4 12h10M4 18h13" })
+            )
+          ),
+          h.button.class("icon-btn").attrs({ type: "button", "aria-label": "Settings" }).on("click", HomeMessage.ClickedSettings()).children(
+            h.svg.attrs({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "aria-hidden": "true" }).children(
+              h.path.attrs({ d: "M4 7h10M18 7h2M4 17h4M12 17h8" }),
+              h.circle.attrs({ cx: "16", cy: "7", r: "2" }),
+              h.circle.attrs({ cx: "10", cy: "17", r: "2" })
+            )
           )
         )
       ),
 
       festival &&
         h.button.class("festive").attrs({ type: "button" }).on("click", HomeMessage.ClickedFestiveBanner()).children(
-          h.span.class("emoji").children(festival.emoji),
+          h.span.class("emoji").attr("aria-hidden", "true").children(festival.emoji),
           h.span(
-            `${festival.greeting}${name ? `, ${name}` : ""}!`,
+            h.b(`${festival.greeting}${name ? `, ${name}` : ""}!`),
             h.small(festival.id === "birthday" ? "Tap to celebrate again" : `Today is ${festival.name}. Tap to celebrate`)
           )
         ),
@@ -736,62 +746,65 @@ export const Home = HomeDef.make({
             }
           })
         ),
-        h.button.class("name-tag").attrs({ type: "button", "aria-label": `Rename ${profile.agentName}` }).on("click", HomeMessage.ClickedRename()).children(
-          profile.agentName,
-          h.svg.attrs({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2.2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }).children(
-            h.path.attrs({ d: "M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" })
-          )
-        ),
-        h.p.class("status", (model.phase === "Thinking" || model.phase === "Transcribing") && "busy").attr("aria-live", "polite").children(status)
+        h.div.class("who").children(
+          h.button.class("name-tag").attrs({ type: "button", "aria-label": `Rename ${profile.agentName}` }).on("click", HomeMessage.ClickedRename()).children(
+            `${profile.agentName} · ${model.mood}`.toUpperCase()
+          ),
+          h.p.class("status", busy && "busy").attr("aria-live", "polite").children(status)
+        )
+      ),
+
+      h.section.class("hero", talking && "compact").children(
+        h.h1(greeting),
+        !talking && h.p.class("sub").children(`${name ? `${name}, w` : "W"}hat `, h.em("matters"), " today?")
       ),
 
       h.section.class("reply").children(
-        model.you && h.p.class("you").children(model.you),
+        model.you && h.p.class("you").children(h.span.class("label").children("YOU"), model.you),
         h.div.key(`say-${model.history.length}-${model.reply.length}`).class("say", model.reply.length > 260 && "small").children(model.reply),
         ...model.approvals.map((a) =>
           h.div.key(a.interactionId).class("card").children(
+            h.span.class("label").children(a.answer === null ? "NEEDS YOUR OK" : a.answer === "approve" ? "APPROVED" : "DECLINED"),
             h.p(a.label),
-            a.answer === null
-              ? h.div.class("row").children(
+            a.answer === null &&
+              h.div.class("row").children(
                 h.button.class("btn", "primary").attrs({ type: "button" }).on("click", HomeMessage.ClickedApproval({ interactionId: a.interactionId, optionId: "approve" })).children("Yes, do it"),
-                h.button.class("btn").attrs({ type: "button" }).on("click", HomeMessage.ClickedApproval({ interactionId: a.interactionId, optionId: "deny" })).children("No")
+                h.button.class("btn", "ghost").attrs({ type: "button" }).on("click", HomeMessage.ClickedApproval({ interactionId: a.interactionId, optionId: "deny" })).children("Not now")
               )
-              : h.p.class("muted").children(a.answer === "approve" ? "Approved" : "Declined")
           )
         )
       ),
 
-      h.nav.class("chips").attr("aria-label", "Suggestions").children(
+      !listening && h.nav.class("chips").attr("aria-label", "Suggestions").children(
         ...suggestionsFor(profile).map(([label, text]) =>
           h.button.key(label).class("chip").attrs({ type: "button" }).on("click", HomeMessage.ClickedSuggestion({ text })).children(label)
         )
       ),
 
-      model.typing
+      listening
+        ? h.footer.class("listen").children(
+          h.div.class("wave").attr("aria-hidden", "true").children(
+            ...WAVE.map((height, i) => h.i.key(`w${i}`).style({ height: `${height}px`, animationDelay: `${-(i * 0.09).toFixed(2)}s` }))
+          ),
+          h.p.class("listen-note").children("Listening… tap to send"),
+          h.button.class("mic", "rec").attrs({ type: "button", "aria-label": "Send what you said" }).on("click", HomeMessage.PressedMic()).children(
+            h.span.class("stop")
+          )
+        )
+        : model.typing
         ? h.form.class("typebar").attr("aria-label", "Type a message").on("submit", HomeMessage.SubmittedDraft()).children(
-          h.button.class("icon-btn").attrs({ type: "button", "aria-label": "Talk instead" }).on("click", HomeMessage.ClickedVoiceMode()).children(MicIcon(h)),
           h.input.attrs({ type: "text", placeholder: `Message ${profile.agentName}`, enterkeyhint: "send", "aria-label": "Message", autocomplete: "off" })
             .value(model.draft).on("input", ({ value }) => HomeMessage.UpdatedDraft({ value })),
-          h.button.class("btn", "primary").attrs({ type: "submit" }).children("Send")
-        )
-        : h.footer.class("dock").children(
-          h.button.class("icon-btn").attrs({ type: "button", "aria-label": "Type a message" }).on("click", HomeMessage.ClickedKeyboard()).children(
-            h.svg.attrs({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round" }).children(
-              h.rect.attrs({ x: "2", y: "6", width: "20", height: "12", rx: "2" }),
-              h.path.attrs({ d: "M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" })
+          h.button.class("send").attrs({ type: "submit", "aria-label": "Send" }).disabled(busy).children(
+            h.svg.attrs({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }).children(
+              h.path.attrs({ d: "M12 19V5M6 11l6-6 6 6" })
             )
           ),
-          h.button.class("mic", model.phase === "Listening" && "rec").attrs({ type: "button", "aria-label": model.phase === "Listening" ? "Send what you said" : "Talk" })
-            .disabled(model.phase === "Thinking" || model.phase === "Transcribing").on("click", HomeMessage.PressedMic()).children(
-              model.phase === "Listening"
-                ? h.svg.attrs({ viewBox: "0 0 24 24" }).children(h.rect.attrs({ x: "7", y: "7", width: "10", height: "10", rx: "2", fill: "currentColor" }))
-                : MicIcon(h)
-            ),
-          h.button.class("icon-btn").attrs({ type: "button", "aria-label": "Conversation" }).on("click", HomeMessage.ClickedHistory()).children(
-            h.svg.attrs({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round" }).children(
-              h.path.attrs({ d: "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z" })
-            )
-          )
+          h.button.class("icon-btn").attrs({ type: "button", "aria-label": "Talk instead" }).on("click", HomeMessage.ClickedVoiceMode()).children(MicIcon(h))
+        )
+        : h.footer.class("dock").children(
+          h.button.class("ask").attrs({ type: "button", "aria-label": "Type a message" }).on("click", HomeMessage.ClickedKeyboard()).children(`Type to ${profile.agentName}…`),
+          h.button.class("mic").attrs({ type: "button", "aria-label": "Talk" }).disabled(busy).on("click", HomeMessage.PressedMic()).children(MicIcon(h))
         ),
 
       HistorySheet(h, model),
@@ -799,6 +812,9 @@ export const Home = HomeDef.make({
     )
   }
 })
+
+const GREETINGS: Record<string, string> = { morning: "Morning.", afternoon: "Afternoon.", evening: "Evening.", night: "Late night." }
+const WAVE = [10, 18, 26, 14, 34, 40, 22, 30, 44, 28, 16, 36, 42, 24, 12, 30, 38, 20, 26, 40, 18, 32, 22, 14, 28, 18, 10]
 
 
 const MicIcon = <M>(h: Html.H<M>) =>
@@ -847,7 +863,7 @@ const SettingsSheet = (h: Html.H<HomeMessage>, model: HomeModel, profile: Profil
       h.div.class("preview").children(
         h.div.class("preview-art").children(
           model.form.image
-            ? PhotoArt(h, { image: model.form.image, mood: "happy", talking: false, name: model.form.name })
+            ? PhotoArt(h, { image: model.form.image, mood: "happy", talking: false, name: model.form.name, skin: model.form.skin })
             : FaceArt(h, { uid: "preview", skin: model.form.skin, mood: "happy", talking: false, accessory: null, gaze: [0, 0], blinking: false })
         ),
         h.div(
