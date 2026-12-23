@@ -1,192 +1,231 @@
-# Juno: a personal assistant that learns from you
+<div align="center">
 
-Juno is a personal assistant built with [eve](https://eve.dev). It runs on your phone like an app. It reads your calendar and mail, tells you what matters today, saves drafts of replies, adds the events you have approved, and gets to know you over time. You can talk to it out loud, and it can nudge you with notifications.
+# Juno
 
-Several people can have their own accounts, each with their own memory, name, avatar and Google connection.
+**A personal assistant that lives on your phone and gets to know you.**
 
-## What Juno does
+Juno reads your calendar and mail, tells you what matters today, drafts replies, adds the events you approve, and remembers what you tell it. You can talk to it out loud, and it nudges you with notifications.
 
-| Feature | How it works |
+[Live app](https://juno-mallank.vercel.app) · [Demo video](demo/juno-demo.mp4) · [Architecture](#architecture) · [Run it yourself](#run-it-yourself)
+
+</div>
+
+---
+
+## Why Juno
+
+Most assistants are a chat box that forgets you between sessions. Juno is built around three ideas:
+
+1. **It remembers.** Facts you mention ("Priya visits on Saturday", "I hate early meetings") go into long-term memory. Each night Juno reviews your feedback and corrects what it got wrong.
+2. **It proposes, you decide.** Juno never sends mail and never writes to your calendar without asking. Drafts land in your Gmail drafts folder; events need a tap to approve.
+3. **It shows up on its own.** A morning brief at 07:00 and a weekly review on Sunday evening arrive as push notifications, without you opening the app.
+
+It is a personal project. It started as an entry for the eve.dev Builder Challenge and I've kept building it since.
+
+## Features
+
+| | |
 | --- | --- |
-| **Morning brief and quote** | 07:00 each day: calendar, unread mail and Slack, a short brief, one motivational quote. Saved in the app and sent as a notification. |
-| **Mail triage with drafts** | Sorts unread mail and saves replies as **Gmail drafts**. Juno never sends mail. |
-| **Calendar proposals** | Suggests events from mail and Slack; creates one only after you approve that call. |
-| **Automatic calendar rules** | You approve a recurring rule once ("every Monday 09:00, standup, 30 min"). Juno then adds it every week, and you can remove it any time. |
-| **Weekly review** | Sunday 18:00: what went well, what is coming up, three suggestions. |
-| **Long-term memory** | [Supermemory](https://supermemory.ai) keeps facts about you and recalls them. A nightly review corrects facts from your feedback. |
-| **Voice** | Speak to Juno and hear replies. [Deepgram](https://deepgram.com) does speech-to-text and text-to-speech. |
-| **Notifications** | Web push to your phone when a brief or review is ready. |
-| **Animated avatar with moods** | Juno is an animated character (ears, hair curl, scarf, little arms that wave) that blinks, follows your finger, thinks while it works and talks while it speaks. Every reply carries a mood (happy, excited, thinking, concerned, empathetic, proud, sleepy and more), and the face shows it. |
-| **Celebrations** | Juno knows the day: Diwali, Christmas, Eid, Lunar New Year, Holi, Thanksgiving, Halloween and more, plus your birthday and the day you joined. It wears a festive accessory, plays confetti, fireworks, snow or hearts, and greets you. |
-| **Name and look** | Rename your assistant (tap its name tag under the avatar) and pick one of six colours, or upload your own picture. A photo shows its mood as a badge. Each person chooses their own. |
-| **Accounts** | Sign up in the app (with an invite code if you set one). Each person has a separate memory and Google connection. Sign-in uses a token, so the browser never shows a password pop-up. |
+| **Morning brief** | 07:00 every day: today's calendar, unread mail and Slack, a short plan, and one quote. Saved in the app and sent as a notification. |
+| **Mail triage** | Sorts unread mail and saves suggested replies as **Gmail drafts**. Juno never sends mail. |
+| **Calendar proposals** | Spots events in mail and chat and proposes them. Nothing is created until you approve. |
+| **Recurring rules** | Approve a rule once ("every Monday 09:00, standup, 30 min") and Juno adds it each week. Remove it any time. |
+| **Weekly review** | Sunday 18:00: what went well, what's coming, three suggestions. |
+| **Long-term memory** | Facts about you are stored and recalled per person. A nightly job updates or forgets facts based on your corrections. |
+| **Voice** | Tap the mic, speak, hear the answer. |
+| **Character avatar** | An animated face that blinks, follows your finger, thinks while working and shows a mood with every reply. Festivals and birthdays get their own look. |
+| **Make it yours** | Rename the assistant, pick a colour, or upload your own photo. |
+| **Multi-user** | Every account has its own memory, Google connection, settings and notifications. |
+| **Installable** | A PWA: add it to your home screen on iOS or Android. |
+
+## Tech stack
+
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Agent framework | [eve](https://eve.dev) 1.5 | Durable sessions, tools with approvals, channels, schedules and workflow history out of the box |
+| Model | `openai/gpt-oss-20b` on [Groq](https://groq.com) via `@ai-sdk/openai-compatible` | Fast, supports tool calling, has a free tier |
+| Memory | [Supermemory](https://supermemory.ai) | Semantic recall of facts, scoped per user |
+| Voice | [Deepgram](https://deepgram.com): Nova-3 speech-to-text, Aura-2 text-to-speech | Low latency, generous free credit |
+| Integrations | Google Calendar and Gmail (OAuth 2), optional Slack bot | Minimum scopes: read, create events, compose drafts |
+| Frontend | [Effect UI](https://github.com/Effect-TS/ui) + Effect 4, built with Vite | Typed state machine for the whole app, no framework runtime |
+| Storage | Vercel Blob (private store), local JSON file in development | Accounts, tokens, rules, briefs, learning log |
+| Hosting | Vercel (functions + cron) | Deploys from `main`; schedules run the daily jobs |
+| Notifications | Web Push (VAPID) + service worker | Free, works on installed iOS and Android apps |
+| Auth | Username and password (scrypt), HMAC-signed bearer tokens | No third-party auth provider needed |
 
 ## Architecture
 
+```mermaid
+flowchart LR
+  subgraph Phone["Phone / browser (PWA)"]
+    UI["Effect UI app<br/>avatar · chat · voice · settings"]
+    SW["Service worker<br/>push + offline shell"]
+  end
+
+  subgraph Vercel["Vercel"]
+    direction TB
+    CH["eve channels<br/>eve · account · voice · jobs · home"]
+    AG["eve agent<br/>instructions + tools"]
+    SC["Schedules (cron)<br/>brief · rules · memory review · weekly"]
+    BL[("Vercel Blob<br/>private store")]
+  end
+
+  UI -- "HTTPS + bearer token" --> CH
+  CH --> AG
+  SC -- "runs each job per user" --> AG
+  AG <--> BL
+  CH <--> BL
+
+  AG -- "chat completions" --> GROQ["Groq<br/>gpt-oss-20b"]
+  AG -- "remember / recall" --> SM["Supermemory"]
+  AG -- "read, propose, draft" --> GOOG["Google Calendar<br/>+ Gmail"]
+  AG -. optional .-> SL["Slack"]
+  CH -- "speech in / out" --> DG["Deepgram"]
+  CH -- "web push" --> SW
+```
+
+### How a message flows
+
+```mermaid
+sequenceDiagram
+  participant U as You
+  participant W as Web app
+  participant E as eve channel
+  participant A as Agent
+  participant M as Supermemory
+  participant G as Groq
+
+  U->>W: "Plan my Saturday"
+  W->>E: POST message (token)
+  E->>E: verify token, rate-limit, set user scope
+  E->>A: start turn
+  A->>M: recall facts for this user
+  A->>G: prompt + facts + tools
+  G-->>A: tool call (calendar_list_events)
+  A->>A: run tool, feed result back
+  G-->>A: reply + mood tag
+  A-->>W: NDJSON stream
+  W->>U: avatar shows mood, reply is shown and spoken
+```
+
+Writes such as `create_calendar_event` or `auto_rule_add` pause the turn and send an approval card to the app. The turn resumes only after you tap Approve.
+
+### Design decisions
+
+- **Approval before every write.** Calendar events and recurring rules go through eve's approval flow. Mail is draft-only by design: there is no send tool.
+- **Per-user scope everywhere.** Each request runs in the signed-in user's scope, so memory, rules, Google tokens and push subscriptions never cross accounts.
+- **Small prompt, few tools.** Groq's free tier allows about 8k tokens a minute, so eve's built-in shell, file and fetch tools are disabled and memory results are trimmed before they reach the model.
+- **Learning loop.** Every exchange, approval and rejection goes into a per-user log. The 02:30 job reads it and asks the model to update, merge or forget facts. The model weights don't change; the profile does.
+- **One deploy, no separate frontend host.** The Vite build is embedded into the agent (`scripts/embed-web.mjs`), and the `home` channel serves it at `/`.
+
+### Repository layout
+
 ```
 agent/
-  agent.ts                  model (Groq, gpt-oss-20b), workflow history kept
-  lib/model.ts              the Groq model (OpenAI-compatible)
-  lib/rate-limit.ts         per-person and daily limits
-  instructions.md           Juno's personality and rules
-  channels/
-    eve.ts                  chat API: sign-in, per-person name and time zone
-    voice.ts                /eve/v1/voice/transcribe and /speak (Deepgram)
-    account.ts              accounts, settings, Google connect, push
-    jobs.ts                 /eve/v1/jobs/run (called by the daily schedules)
-    home.ts                 serves the phone app at /
-  schedules/                07:00 brief, 06:30 calendar rules, 02:30 review, Sunday 18:00 weekly
-  lib/
-    accounts.ts             users, password hashing, sign-in, invite codes
-    google.ts               each person's Google connection (OAuth)
-    push.ts                 web push notifications
-    jobs.ts                 the prompts for each job
-    learning-memory.ts      each person's log: exchanges, feedback, briefs
-    store.ts                durable documents (Vercel Blob or a local file)
-  memory/                   Supermemory facts, and the learning log
-  tools/                    calendar, Gmail (read and drafts), auto rules, Slack
-web/                        phone app, built with Effect UI (@effect/ui) and Vite
-  src/App.ts                sign-in or home, keeps the session token
-  src/pages/AuthScreen.ts   sign in and create account
-  src/pages/Home.ts         the assistant: avatar, voice, replies, approvals, settings
-  src/components/Avatar.ts  Juno's animated face (moods, blinking, gaze, accessories)
-  src/components/FxLayer.ts confetti, fireworks, snow and other celebrations
-  public/                   manifest, service worker and icons
-scripts/embed-web.mjs       embeds web/dist into the agent (run by npm run dev and build)
+  agent.ts                 model, context window, workflow retention
+  instructions.md          personality, rules, mood tags
+  channels/                HTTP surface: eve (chat), account, voice, jobs, home
+  tools/                   calendar, Gmail (search + drafts), recurring rules, Slack
+  schedules/               02:30 memory review · 06:30 rules · 07:00 brief · Sun 18:00 weekly
+  memory/                  Supermemory adapter and the learning log
+  lib/                     accounts, auth, Google OAuth, push, rate limits, storage, festivals
+web/
+  src/App.ts               session, routing between sign-in and home
+  src/pages/               AuthScreen, Home (chat, voice, approvals, settings)
+  src/components/          Avatar (animated face), FxLayer (celebrations)
+  src/platform/            API client, voice capture, photo crop
+  public/                  manifest, service worker, icons
+scripts/embed-web.mjs      bundles web/dist into agent/lib/web-assets.ts
+demo/                      demo video and the scripts that produced it
 ```
 
-Key design points:
+## Run it yourself
 
-- **Approval before writes.** Creating a single calendar event asks you first. Creating an automatic rule asks you first. Juno never sends mail.
-- **Separate memory for each person.** Each signed-in account is its own memory scope, so people never see each other's facts.
-- **Read-only where it can be.** Calendar and mail reads don't change anything. Drafts are saved only in your Gmail drafts folder.
-- **Cost control.** Recall is done by Supermemory, the cheapest good Claude model is the default, and most work happens once a day.
+### Requirements
 
-## Set it up
+- Node.js 24
+- A Groq API key (free). Everything else is optional and switches on when its key is set.
 
-### 1. Requirements
-
-Node.js 24 or newer.
-
-### 2. Run it on your computer
+### Local
 
 ```bash
 npm install
-cp .env.example .env        # fill in the keys you have
-npm run dev                 # starts Juno at http://localhost:2000
 ```
 
-Locally, requests don't need a password. Open http://localhost:2000 in a browser.
+```bash
+cp .env.example .env
+```
 
-To try the morning brief now, without waiting:
+```bash
+npm run dev
+```
+
+Open http://localhost:2000. To run the morning brief without waiting for 07:00:
 
 ```bash
 curl -X POST "http://localhost:2000/eve/v1/dev/schedules/morning-brief"
 ```
 
-### 3. Deploy it so your phone can reach it
+### Deploy to Vercel
 
-Microphones and notifications only work over HTTPS, so deploy it. On Vercel's free Hobby plan:
+Microphone access and notifications need HTTPS, so deploy it to use it on a phone.
 
-1. Push this repo to GitHub and import it in Vercel.
-2. In Vercel, add a **private** Blob store (**Storage → Create → Blob**) to the project. This sets `BLOB_READ_WRITE_TOKEN`.
-3. Add the variables from `.env.example` under **Settings → Environment Variables**. Set `APP_URL` to your address, for example `https://juno.vercel.app`.
-4. Deploy with `npx eve deploy`, or push to the connected branch.
+1. Fork this repo and import it in Vercel.
+2. Add a **private** Blob store (Storage → Create → Blob). This sets `BLOB_READ_WRITE_TOKEN`.
+3. Add the variables from `.env.example` under Settings → Environment Variables. Set `APP_URL` to your address.
+4. Push to `main`.
 
-### 4. Keys and services (all have free tiers)
+### Environment variables
 
-| Service | What for | Set |
-| --- | --- | --- |
-| [Groq](https://console.groq.com/keys) | Juno's replies (free tier, `openai/gpt-oss-20b`) | `GROQ_API_KEY` (optional `GROQ_MODEL`) |
-| [Supermemory](https://console.supermemory.ai/keys) | Long-term memory ($5/month free credit) | `SUPERMEMORY_API_KEY` |
-| Invite code (optional) | Only people with the code can sign up | `INVITE_REQUIRED=on` and `INVITE_CODE` (any long phrase). Off by default. |
-| `CRON_SECRET` | Lets scheduled jobs run | any long random string |
-| [Deepgram](https://console.deepgram.com) | Voice ($200 free credit, no expiry) | `DEEPGRAM_API_KEY` |
-| VAPID keys | Notifications (free) | run `npx web-push generate-vapid-keys`, set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT=mailto:you@example.com` |
-| Google Cloud OAuth client | Calendar and Gmail (free) | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` |
-| Slack bot (optional) | Slack messages (free) | `SLACK_BOT_TOKEN`, `SLACK_CHANNEL_IDS` |
-
-### 5. Connect Google (once, for the whole app)
-
-1. In [Google Cloud Console](https://console.cloud.google.com), create a project and enable the **Google Calendar API** and the **Gmail API**.
-2. Under **OAuth consent screen**, choose *External*, add the scopes `calendar.readonly`, `calendar.events`, `gmail.readonly` and `gmail.compose`, and add each person's Google address as a **test user** while the app is in *Testing*.
-3. Under **Credentials**, create an **OAuth client ID** of type *Web application*. Add this redirect URI: `<APP_URL>/eve/v1/google/callback` (for example `https://juno.vercel.app/eve/v1/google/callback`).
-4. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
-
-Each person then connects their own account in **Settings → Connect Google**.
-
-### 6. Install it on your phone
-
-- **iPhone:** open the link in Safari, tap Share, then *Add to Home Screen*. Notifications work once it's installed this way (iOS 16.4 or later).
-- **Android:** open the link in Chrome, then use the menu and *Install app*.
-
-### How people get in
-
-Share your address (for example https://juno-mallank.vercel.app). Each person opens it, taps **Create account**, picks a username and password (plus the invite code, if invites are on), and is signed in straight away. They then add it to their home screen as above. Invites are off by default, so anyone can sign up. To keep Juno private, set `INVITE_REQUIRED=on` and `INVITE_CODE`; set `INVITE_REQUIRED=off` to open it again without deleting the code.
-
-Set `AUTH_SECRET` (any long random string) in production. It signs the sign-in tokens; changing it signs everyone out.
-
-## Using Juno
-
-- **Talk:** tap the mic, speak, then tap it again to send. Or tap the keyboard to type. Tap a suggestion for a quick start.
-- **Moods and celebrations:** tap Juno to say hi. On a festival or your birthday, tap the banner to celebrate again. Turn spoken replies and seasonal effects on or off in Settings.
-- **Name, look and birthday:** tap the name tag under the avatar (or Settings). Pick a colour or tap **Your photo** to upload a picture; it's cropped to a small square on your phone before it's saved.
-- **Time zone:** set it in Settings. Calendar events and the brief use it.
-- **Automatic rules:** ask in chat, e.g. "add my team standup every Monday at 9 for 30 minutes". Juno asks you to approve the rule. Manage rules in Settings.
-- **Notifications:** **Settings → Turn on notifications**, then *Send a test*.
-
-## Rate limits
-
-Juno limits how much can be used, to protect the free quotas and to stop abuse:
-
-| Limit | Default | Setting |
-| --- | --- | --- |
-| Chat messages per person | 10 a minute, 200 a day | `RL_CHAT_PER_MINUTE`, `RL_CHAT_PER_DAY` |
-| Voice (talk and speech) per person | 12 a minute | `RL_VOICE_PER_MINUTE` |
-| Failed sign-ins per username | 10 per 15 minutes | `RL_SIGNIN_FAILS_15MIN` |
-| Account creation per network address | 5 an hour | `RL_REGISTER_PER_HOUR` |
-| Model turns across everyone (chat and daily jobs) | 900 a day | `RL_DAILY_TURNS_TOTAL` |
-
-When a limit is hit, the app shows how long to wait. The daily total is the important one: it keeps everyone inside Groq's daily allowance. Counts reset at fixed times (minutes, hours, or midnight UTC).
-
-**Groq's free tier is small.** Check your limits at https://console.groq.com/settings/limits. Tokens per minute matter most: a long brief with a calendar and mail can use several thousand tokens. If briefs fail with a rate-limit message, lower the number of people or move to a paid Groq plan.
-
-## Scheduled jobs
-
-Each job runs once for every person, as that person:
-
-| When (New York time) | Job |
+| Variable | Needed for |
 | --- | --- |
-| 02:30 daily | Memory review: updates or forgets facts from your feedback |
-| 06:30 daily | Adds this week's events from approved rules |
-| 07:00 daily | Morning brief, mail triage drafts, notification |
-| Sunday 18:00 | Weekly review, notification |
+| `GROQ_API_KEY` (optional `GROQ_MODEL`) | Replies. **Required.** |
+| `AUTH_SECRET` | Signing sign-in tokens. Required in production. |
+| `APP_URL` | Google sign-in redirect and scheduled jobs |
+| `CRON_SECRET` | Authorising the scheduled jobs |
+| `SUPERMEMORY_API_KEY` | Long-term memory |
+| `DEEPGRAM_API_KEY` | Voice |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Calendar and Gmail |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Push notifications (`npx web-push generate-vapid-keys`) |
+| `BLOB_READ_WRITE_TOKEN` | Durable storage on Vercel |
+| `SLACK_BOT_TOKEN`, `SLACK_CHANNEL_IDS` | Slack (optional) |
+| `INVITE_REQUIRED`, `INVITE_CODE` | Restricting sign-up (off by default) |
+| `RL_*` | Rate limits; see `.env.example` for defaults |
 
-The times live in `agent/schedules/`. Change `timezone` there to move them.
+### Connect Google
 
-## Costs
+1. In Google Cloud Console, create a project and enable the **Google Calendar API** and **Gmail API**.
+2. On the OAuth consent screen, add the scopes `calendar.readonly`, `calendar.events`, `gmail.readonly` and `gmail.compose`. While the app is in *Testing*, add each person as a test user.
+3. Create an OAuth client of type *Web application* with the redirect URI `<APP_URL>/eve/v1/google/callback`.
+4. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Each person then taps **Settings → Connect Google**.
 
-| Piece | Cost |
+### Install on a phone
+
+- **iPhone:** open the site in Safari → Share → *Add to Home Screen* (notifications need iOS 16.4+).
+- **Android:** open it in Chrome → menu → *Install app*.
+
+## Limits and cost
+
+Everything runs on free tiers at personal scale. Groq's free tier is the tight one, so Juno has built-in limits:
+
+| Limit | Default |
 | --- | --- |
-| eve, Node.js, this repo | Free (open source) |
-| Google Calendar and Gmail APIs | Free at personal scale |
-| Slack bot | Free |
-| Supermemory | Free plan: $5 of credits a month |
-| Deepgram voice | Free $200 credit, no expiry |
-| Web push notifications | Free |
-| Vercel Hobby and Blob | Free tier, personal use |
-| Groq | Free tier with per-minute and per-day limits. Paid plans raise them |
+| Chat messages per person | 10 a minute, 200 a day |
+| Voice requests per person | 12 a minute |
+| Failed sign-ins per username | 10 per 15 minutes |
+| New accounts per IP | 5 an hour |
+| Model turns across all users | 900 a day |
 
-## Privacy and limits
+## Privacy
 
-- **Who can see what.** Each person's memory, rules, Google token and notification subscriptions are kept on their account. The app only returns a person's own data to their own sign-in. Whoever controls the deployment's environment variables and storage can read everything stored, so protect those accounts with two-factor sign-in.
-- **Stored data.** Accounts (with hashed passwords), Google refresh tokens and each person's briefs and feedback are stored in your private Blob store. Conversations are kept in the workflow store so the app can show earlier messages. Delete conversations you don't want kept.
-- **Sent to services.** Your words and voice go to Deepgram and to the model provider. Mail and calendar content goes to the model provider when Juno reads it. Check their terms for anything sensitive.
-- **Google.** Juno asks for the minimum scopes listed above. Disconnect at any time in Settings; you can also revoke access in your Google account.
-- **Write conflicts.** Storage is last-write-wins. That's fine for a household, but two changes at the same instant can drop one.
-- **Schedules.** Vercel Hobby runs schedules at most every 15 minutes. These run once a day.
-- **Not a substitute for judgment.** Juno proposes, drafts, and asks. You decide.
+- Each person's memory, rules, Google token and push subscriptions are stored on their account and only returned to their own sign-in.
+- Passwords are hashed. Google refresh tokens, briefs and the learning log live in a private Blob store.
+- Your messages and voice are sent to Groq and Deepgram; mail and calendar content reach the model when Juno reads them.
+- Whoever controls the deployment's environment variables and storage can read stored data. Protect those accounts.
+- Disconnect Google any time in Settings, or revoke access from your Google account.
 
-## Repository name
+## Roadmap
 
-The project is named **Juno** after the assistant. The GitHub repository is `juno`. If you fork it, rename the repo in its GitHub settings and update the `origin` remote.
+- A redesigned interface and a new character for the avatar
+- Meeting prep: a short brief before each event with related mail threads
+- Better recall ranking and a "what do you know about me" page with edit and delete
