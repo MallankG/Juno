@@ -229,3 +229,7 @@ Everything runs on free tiers at personal scale. Groq's free tier is the tight o
 - A redesigned interface and a new character for the avatar
 - Meeting prep: a short brief before each event with related mail threads
 - Better recall ranking and a "what do you know about me" page with edit and delete
+
+## License
+
+See [LICENSE](LICENSE).
