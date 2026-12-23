@@ -74,6 +74,7 @@ export const HomeMessage = UiSchema.TaggedEnum({
   SucceededAnswerApproval: { sessionId: Schema.String, startIndex: Schema.Number },
   FailedAnswerApproval: { reason: Schema.String },
   SucceededUpdateProfile: { profile: Profile, note: Schema.String },
+  RefreshedProfile: { profile: Profile },
   FailedAccountAction: { reason: Schema.String },
   CompletedPushAction: { text: Schema.String },
   RequestedCelebration: {},
@@ -220,6 +221,14 @@ const SaveSettings = Command.make(
     }, "Saved")
 )
 
+const RefreshProfile = Command.make("RefreshProfile", { args: { token: Schema.String } }, ({ token }) =>
+  Effect.tryPromise(async () => decodeProfile(await call(token, "/eve/v1/account"))).pipe(
+    Effect.match({
+      onSuccess: (profile) => HomeMessage.RefreshedProfile({ profile }),
+      onFailure: () => Component.noop
+    })
+  ))
+
 const DisconnectGoogle = Command.make("DisconnectGoogle", { args: { token: Schema.String } }, ({ token }) =>
   accountCall(token, "/eve/v1/google/disconnect", {}, "Google disconnected"))
 
@@ -273,7 +282,11 @@ const humanize = (s: string) => {
   return t ? t[0]!.toUpperCase() + t.slice(1) : t
 }
 
-const messageOf = (event: StreamEvent): HomeMessage | null => {
+/** "Approve Add rule: Team standup every Monday?" -> "Add rule: Team standup every Monday" */
+const approvalLabel = (prompt: string | undefined): string =>
+  prompt?.replace(/^approve\s+/i, "").replace(/\?\s*$/, "").trim() || "Juno wants to do something for you."
+
+const messageOf = (event: StreamEvent, prompts: ReadonlyMap<string, string> = new Map()): HomeMessage | null => {
   const d = event.data
   switch (event.type) {
     case "call.requested": {
@@ -289,7 +302,7 @@ const messageOf = (event: StreamEvent): HomeMessage | null => {
       return HomeMessage.PausedTurn({
         approvals: awaiting.map((item) => ({
           interactionId: String(item.interactionId ?? ""),
-          label: String(item.title ?? item.prompt ?? item.label ?? "Juno wants to do something for you.")
+          label: approvalLabel(prompts.get(String(item.interactionId ?? "")))
         }))
       })
     }
@@ -307,14 +320,22 @@ const turnEvents = (token: string, sessionId: string, startIndex: number) =>
     Effect.acquireRelease(
       Effect.sync(() => {
         const controller = new AbortController()
-        const finish = () => {
+        const lost = () => {
           Queue.offerUnsafe(queue, HomeMessage.LostTurnStream())
           Queue.endUnsafe(queue)
         }
+        // The approval question arrives in interaction.opened, before turn.paused names it.
+        const prompts = new Map<string, string>()
         followTurn(token, sessionId, startIndex, (event) => {
-          const message = messageOf(event)
+          if (event.type === "interaction.opened") {
+            const id = event.data.interactionId
+            const prompt = (event.data.request as { prompt?: unknown } | undefined)?.prompt
+            if (typeof id === "string" && typeof prompt === "string") prompts.set(id, prompt)
+            return
+          }
+          const message = messageOf(event, prompts)
           if (message) Queue.offerUnsafe(queue, message)
-        }, controller.signal).then(finish, finish)
+        }, controller.signal).then(() => Queue.endUnsafe(queue), lost)
         return controller
       }),
       (controller) => Effect.sync(() => controller.abort())
@@ -540,7 +561,10 @@ export const Home = HomeDef.make({
         .run(PauseMood.make({ ms: 3500, seq: $.model.moodSeq + 1 }))
     },
     ClickedHistory: ($) => $.evolve({ sheet: "History" }),
-    ClickedSettings: ($) => $.evolve({ sheet: "Settings", form: formFor($.props.profile), pushNote: "" }),
+    ClickedSettings: ($) =>
+      $.evolve({ sheet: "Settings", form: formFor($.props.profile), pushNote: "" }).run(RefreshProfile.make({ token: $.props.token })),
+    // Only the profile (rules, Google status) is refreshed; the form being edited is left alone.
+    RefreshedProfile: ($, { profile }) => $.emit(HomeEvents.ChangedProfile({ profile })),
     RequestedCloseSheet: ($) => $.evolve({ sheet: "None" }),
     ClickedNewChat: ($) =>
       $.evolve({ sheet: "None", sessionId: null, history: [], you: "", reply: greetingFor($.props.profile), approvals: [], mood: "happy", moodSeq: (n) => n + 1 })
@@ -599,6 +623,8 @@ export const Home = HomeDef.make({
     PausedTurn: ($, { approvals }) =>
       $.evolve({
         approvals: [...$.model.approvals, ...approvals.map((a) => ({ ...a, answer: null }))],
+        phase: "Idle",
+        turn: null,
         mood: "curious",
         moodSeq: (n) => n + 1,
         activity: "Waiting for your OK"

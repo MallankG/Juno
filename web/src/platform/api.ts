@@ -32,8 +32,9 @@ export const explain = (status: number, retryAfter: string | null, data: unknown
     if (s >= 60) return `I need a short break. Try again in about ${Math.ceil(s / 60)} minutes.`
     return `I need a short break. Try again in ${s} seconds.`
   }
-  if (status === 401) return "Please sign in again."
   const error = (data as { error?: unknown } | null)?.error
+  // A wrong password says so; an expired or missing token asks to sign in again.
+  if (status === 401) return typeof error === "string" && error && !/authorization is required/i.test(error) ? error : "Please sign in again."
   return typeof error === "string" && error ? error : `Something went wrong (${status}).`
 }
 
