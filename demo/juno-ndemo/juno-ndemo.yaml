@@ -71,13 +71,13 @@ segments:
         target:
           role: "textbox"
           name: "Username"
-        text: "mallank"
+        text: "demo"
         delay: 90
       - type: "type"
         target:
           role: "textbox"
           name: "Password"
-        text: "hiking-saturday"
+        text: "demo-password-1"
         delay: 60
       - type: "click"
         target:

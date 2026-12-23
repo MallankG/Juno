@@ -25,7 +25,7 @@
     },
     {
       "type": "type",
-      "text": "mallank",
+      "text": "demo",
       "selectors": [
         "role=textbox[name=\"Username\"]"
       ],
@@ -34,7 +34,7 @@
     },
     {
       "type": "type",
-      "text": "hiking-saturday",
+      "text": "demo-password-1",
       "selectors": [
         "role=textbox[name=\"Password\"]"
       ],
