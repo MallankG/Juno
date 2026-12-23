@@ -166,6 +166,27 @@ Open http://localhost:2000. To run the morning brief without waiting for 07:00:
 curl -X POST "http://localhost:2000/eve/v1/dev/schedules/morning-brief"
 ```
 
+### Tests
+
+`scripts/e2e.mjs` checks a running Juno end to end:
+- the app files
+- sign-up, sign-in and rate limits
+- settings and photo upload
+- voice in both directions
+- the jobs endpoint
+- chat with follow-ups
+- an approval
+- memory recall
+- that one account can't see another's memory
+
+It uses the real model, memory and voice services, and creates throwaway accounts, so point it at a local server or a preview, not production.
+
+```bash
+BASE_URL=http://localhost:2000 CRON_SECRET=<your secret> npm run test:e2e
+```
+
+Checks for services that aren't configured (Google, push) report SKIP rather than FAIL.
+
 ### Deploy to Vercel
 
 Microphone access and notifications need HTTPS, so deploy it to use it on a phone.
@@ -180,7 +201,7 @@ Microphone access and notifications need HTTPS, so deploy it to use it on a phon
 | Variable | Needed for |
 | --- | --- |
 | `GROQ_API_KEY` (optional `GROQ_MODEL`) | Replies. **Required.** |
-| `AUTH_SECRET` | Signing sign-in tokens. Required in production. |
+| `AUTH_SECRET` | Signing sign-in tokens. Falls back to `CRON_SECRET` if unset; changing it signs everyone out. |
 | `APP_URL` | Google sign-in redirect and scheduled jobs |
 | `CRON_SECRET` | Authorising the scheduled jobs |
 | `SUPERMEMORY_API_KEY` | Long-term memory |
