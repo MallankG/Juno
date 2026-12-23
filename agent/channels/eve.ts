@@ -4,17 +4,19 @@ import { defaultEveAuth, eveChannel } from "eve/channels/eve";
 import { accountAuth, ensureUser } from "../lib/accounts";
 import { todayFor } from "../lib/festivals";
 import { consumeChat } from "../lib/rate-limit";
+import { ownSessions } from "../lib/session-owners";
 
 /**
  * The HTTP API for the phone app and the terminal UI.
  *
  * Auth: a person's username and password, Vercel OIDC for your team's
- * deployments, and local development requests.
+ * deployments, and local development requests. Each conversation is visible
+ * only to the account that started it (see lib/session-owners.ts).
  *
  * Each message carries the person's agent name and time zone as per-turn
  * context. That context is not saved in the conversation history.
  */
-export default eveChannel({
+export default ownSessions(eveChannel({
   auth: [accountAuth, localDev(), vercelOidc()],
   async onMessage(ctx, _message) {
     const auth = defaultEveAuth(ctx);
@@ -38,4 +40,4 @@ export default eveChannel({
     }
     return { auth, clientContext: context };
   },
-});
+}));

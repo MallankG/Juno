@@ -14,19 +14,22 @@ import { whoIsCalling } from "../lib/who";
  */
 
 
+// The model names the day; a number (0 = Sunday) was easy for it to get wrong.
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
+
 export default defineTool({
   description:
     "Save an automatic calendar rule, e.g. 'every Monday at 09:00, 30 minutes, Team standup'. The user must approve it. Once saved, the event is added to their calendar automatically each week.",
-  label: { start: ({ title, weekday }) => `Add rule: ${title} on ${weekday}` },
+  label: { start: ({ title, weekday }) => `Add rule: ${title} every ${weekday}` },
   approval: always(),
   inputSchema: z.object({
     title: z.string().min(1).max(120),
-    weekday: z.number().int().min(0).max(6).describe("0 = Sunday ... 6 = Saturday"),
+    weekday: z.enum(WEEKDAYS).describe("The day of the week the event repeats on"),
     startTime: z.string().regex(/^\d{2}:\d{2}$/).describe("24-hour local time, e.g. 09:00"),
     durationMinutes: z.number().int().min(5).max(480),
   }),
   async execute(input, ctx) {
-    const rule: AutoRule = { id: newId("rule"), ...input };
+    const rule: AutoRule = { id: newId("rule"), ...input, weekday: WEEKDAYS.indexOf(input.weekday) };
     await updateUser(whoIsCalling(ctx), (user) => {
       user.autoRules.push(rule);
     });

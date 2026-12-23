@@ -177,7 +177,7 @@ curl -X POST "http://localhost:2000/eve/v1/dev/schedules/morning-brief"
 - chat with follow-ups
 - an approval
 - memory recall
-- that one account can't see another's memory
+- that one account can't see another's memory or conversations
 
 It uses the real model, memory and voice services, and creates throwaway accounts, so point it at a local server or a preview, not production.
 
@@ -240,6 +240,7 @@ Everything runs on free tiers at personal scale. Groq's free tier is the tight o
 ## Privacy
 
 - Each person's memory, rules, Google token and push subscriptions are stored on their account and only returned to their own sign-in.
+- Each conversation belongs to the account that started it. Every other account gets "not found" when it tries to read it, send to it, or answer its approvals.
 - Passwords are hashed. Google refresh tokens, briefs and the learning log live in a private Blob store.
 - Your messages and voice are sent to Groq and Deepgram; mail and calendar content reach the model when Juno reads them.
 - Whoever controls the deployment's environment variables and storage can read stored data. Protect those accounts.

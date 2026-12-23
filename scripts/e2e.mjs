@@ -329,10 +329,19 @@ await check("memory: another account cannot see those facts", async () => {
   assert(!/vegetarian/i.test(r.text), `account B saw account A's memory: "${short(r.text)}"`)
   return short(stripMood(r.text))
 })
+await check("chat: another account cannot send to or answer in this conversation", async () => {
+  assert(session && tokenB, "needs a conversation and a second account")
+  const send = await api(`/eve/v1/session/${session}`, { token: tokenB, body: { message: "hi" } })
+  const end = await api(`/eve/v1/session/${session}/end`, { token: tokenB, body: {} })
+  assert(send.status === 404 && end.status === 404, `expected 404s, got ${send.status} and ${end.status}`)
+})
+await check("chat: the owner can still read the conversation", async () => {
+  const r = await api(`/eve/v1/session/${session}/stream?startIndex=0&follow=false`, { token: tokenA })
+  assert(r.status === 200, `owner got ${r.status}`)
+})
 await check("chat: another account cannot read this conversation", async () => {
   assert(session && tokenB, "needs a conversation and a second account")
   const r = await api(`/eve/v1/session/${session}/stream?startIndex=0&follow=false`, { token: tokenB })
-  if (r.status === 200) return { warn: "eve's session routes check sign-in, not ownership; session IDs are random (80 bits), so this needs the ID" }
   assert(r.status === 401 || r.status === 403 || r.status === 404, `expected refusal, got ${r.status}`)
 })
 
