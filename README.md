@@ -6,9 +6,11 @@
 
 Juno reads your calendar and mail, tells you what matters today, drafts replies, adds the events you approve, and remembers what you tell it. You can talk to it out loud, and it nudges you with notifications.
 
-[Live app](https://juno-mallank.vercel.app) · [Demo video](demo/juno-demo.mp4) · [Architecture](#architecture) · [Run it yourself](#run-it-yourself)
+[Live app](https://juno-mallank.vercel.app) · [Launch video](demo/juno-launch.mp4) · [Demo video](demo/juno-demo.mp4) · [7 s teaser](demo/juno-hook.mp4) · [Architecture](#architecture) · [Run it yourself](#run-it-yourself)
 
 </div>
+
+[![Juno launch video](demo/juno-launch.jpg)](demo/juno-launch.mp4)
 
 ---
 
