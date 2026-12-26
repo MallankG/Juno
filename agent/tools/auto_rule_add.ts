@@ -1,9 +1,8 @@
 import { defineTool } from "eve/tools";
-import { always, never } from "eve/tools/approval";
+import { always } from "eve/tools/approval";
 import { z } from "zod";
 
-import { findUser, updateUser, type AutoRule } from "../lib/accounts";
-import { googleFetch } from "../lib/google";
+import { updateUser, type AutoRule } from "../lib/accounts";
 import { newId } from "../lib/store";
 import { whoIsCalling } from "../lib/who";
 
