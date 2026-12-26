@@ -253,6 +253,14 @@ Everything runs on free tiers at personal scale. Groq's free tier is the tight o
 - Meeting prep: a short brief before each event with related mail threads
 - Better recall ranking and a "what do you know about me" page with edit and delete
 
+## What I learned
+
+- Building an agent with eve, where tools, channels, schedules and memory are plain files in folders, and pausing a turn for the user's approval before any write.
+- Fitting an assistant into a free tier: Groq allows about 8k tokens a minute, so I turned off built-in tools I did not need, kept only three memory tools and trimmed recalled facts before they reach the model.
+- Keeping many users apart in one app by running every request in the signed-in user's scope, with scrypt password hashes and HMAC-signed tokens.
+- Sending push notifications to an installed PWA on iPhone and Android with Web Push (VAPID keys) and a service worker.
+- Shipping frontend and backend as one deploy by embedding the Vite build into the agent and serving it from a channel.
+
 ## License
 
-See [LICENSE](LICENSE).
+MIT License with Claude Restriction. See [LICENSE](LICENSE).
